@@ -75,6 +75,8 @@
 固件：`firmware/lut_probe/`（阶段 N：三遍对照，图像在固件内生成，app ≈213 KB）。
 ⚠️ 教训：**不要**把多张 960 000 B 的载荷打进固件（app 涨到 3 MB 后上电即挂，面板需断电重插）。
 
+> 后续：可调维度全景见 [native-color-dimensions-v2.md](native-color-dimensions-v2.md)；64 色上屏与抖动见 [../dither/dither-6c-vs-64c-2026-12-05.md](../dither/dither-6c-vs-64c-2026-12-05.md)
+
 ## 5. 下一步的三个方向（按性价比）
 
 1. **长轨迹**（最看好）：用满"8 行 × 6 段"，写 300–1000 帧的结构化轨迹（晃动/预脉冲/形成段），
