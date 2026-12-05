@@ -29,6 +29,7 @@
 #include "epd_panel.h"
 #include "epd_state.h"
 #include "image_store.h"
+#include "power_mgr.h"
 
 static const char *TAG = "display";
 
@@ -77,23 +78,35 @@ static esp_err_t load_file(const display_job_t *job)
 /* 面板这一段单独抽出来，方便失败重试一次 */
 static esp_err_t push_to_panel(const display_job_t *job)
 {
-    esp_err_t err = epd_panel_prepare();
+    /* 锁住面板：刷屏期间休眠任务不能把电源断掉 */
+    esp_err_t err = epd_panel_begin();
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "获取面板锁失败：%s", esp_err_to_name(err));
+        return err;
+    }
+
+    err = epd_panel_prepare();
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "面板初始化失败：%s", esp_err_to_name(err));
+        epd_panel_end();
         return err;
     }
     epd_state_set_panel(true);
 
     if (job->kind == DISPLAY_JOB_SOLID) {
-        return epd_panel_fill(job->solid_color);
+        err = epd_panel_fill(job->solid_color);
+    } else {
+        err = epd_panel_display(s_file_buf + EPD_BIN_HEADER_SIZE);
     }
 
-    return epd_panel_display(s_file_buf + EPD_BIN_HEADER_SIZE);
+    epd_panel_end();
+    return err;
 }
 
 static void run_job(const display_job_t *job)
 {
     const int64_t t0 = esp_timer_get_time();
+    power_mgr_busy_enter("display");
     epd_state_begin_display();
 
     esp_err_t err = ESP_OK;
@@ -126,6 +139,7 @@ static void run_job(const display_job_t *job)
 
     epd_state_end_display(err, ms, job->name, job->crc32,
                           job->saved_at, job->bytes);
+    power_mgr_busy_exit("display");
 }
 
 static void display_task(void *arg)
@@ -163,6 +177,11 @@ static void display_task(void *arg)
 
 esp_err_t display_task_start(void)
 {
+    esp_err_t err = epd_panel_init();
+    if (err != ESP_OK) {
+        return err;
+    }
+
     s_queue = xQueueCreate(EPD_DISPLAY_QUEUE_DEPTH, sizeof(display_job_t));
     if (s_queue == NULL) {
         return ESP_ERR_NO_MEM;

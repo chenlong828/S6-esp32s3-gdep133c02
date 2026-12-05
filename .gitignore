@@ -1,4 +1,6 @@
 .venv/
+.venv-cad/
+.cache-cad/
 __pycache__/
 *.pyc
 .DS_Store

@@ -58,11 +58,15 @@ idf.py -p /dev/cu.usbmodem1101 flash
 
 ## 局域网刷屏（完整版固件 + Swift 上位机）
 
-`firmware/epd_server` 把三件事合成一台可用的显示终端：
+`firmware/epd_server` 把四件事合成一台可用的显示终端：
 
 1. **任务 1**：UDP 3232 广播发现 —— 回自己的 IP / MAC / HTTP 端口；
 2. **任务 2**：HTTP `POST /api/v1/image` 收 960 018 B 的 EPD6BIN，边收边算 CRC，写入 SD 卡按时间戳归档；
-3. **任务 3**：从 SD 读整帧刷到面板（实测 29~30 s），连续上传时只刷最新一张。
+3. **任务 3**：从 SD 读整帧刷到面板（实测 29~30 s），连续上传时只刷最新一张；
+4. **任务 4**：空闲休眠 —— 无任务 60 s 后关闭面板电压驱动，ESP32 进入自动 light sleep；
+   任何 HTTP 请求 / UDP 发现包都会把系统叫醒（Wi-Fi 保持关联，面板仍断电保画面）。
+
+> 休眠原理、时间线、状态字段和验证方法见 [`firmware/epd_server/README.md`](firmware/epd_server/README.md) §12。
 
 ```bash
 ./tools/epd-server.sh all                        # 编译 + 烧录 + 监视
@@ -125,6 +129,9 @@ I (5002) wifi-check: ping 结果：4/4 回包，min/avg/max = 8/10/14 ms —— 
 ## 关键结论（详见 notes/）
 
 - **固件只认 960 000 字节裸数据**，旋转/缩放/抖动全部在上位机完成。
+- **波形表可以用寄存器覆盖**（2026-12-03 上板验证）：先置 PSR 选择位 `DF 69`→`DF E9`，再写 `0x20` 800 B，
+  刷新时长 = 表内最长块帧数 × ≈19.7 ms（100 帧实测 1.98 s，400 帧 7.88 s）；**顺序反了无效**，RST 即回滚到 OTP。
+  但 `0x20`/`0xA1` 读不回来、`0x93` 不是表，**出厂那份表拿不到**。详见 [`notes/lut-probe-2026-12-03.md`](notes/lut-probe-2026-12-03.md)。
 - 抖动要对着**面板实测色**算误差（红 `160,32,32`、黄 `240,224,80`、蓝 `80,128,184`、绿 `96,128,80`），不是纯 RGB。
 - `images.bin` 格式：`"EPD6BIN\0" + u16 w + u16 h + u16 frames + u32 interval_ms + 帧数据`。
 - 出厂固件是厂家 SD 播放版（Arduino 构建，IDF 5.5，2025-07-22），读 `/images.bin`；已整片备份并覆盖为自编 13.3" 固件（见 `notes/backup.md`）。

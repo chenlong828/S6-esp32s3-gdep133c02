@@ -48,6 +48,7 @@
 #include "epd_config.h"
 #include "epd_state.h"
 #include "image_store.h"
+#include "power_mgr.h"
 #include "sd_card.h"
 #include "wifi_sta.h"
 
@@ -136,6 +137,8 @@ static bool query_value(httpd_req_t *req, const char *key, char *out, size_t out
 
 static esp_err_t h_status(httpd_req_t *req)
 {
+    power_mgr_note_activity("http status");
+
     cJSON *root = cJSON_CreateObject();
     cJSON_AddBoolToObject(root, "ok", true);
     epd_state_fill_json(root);
@@ -146,6 +149,8 @@ static esp_err_t h_status(httpd_req_t *req)
 
 static esp_err_t h_root(httpd_req_t *req)
 {
+    power_mgr_note_activity("http root");
+
     epd_state_t st;
     epd_state_snapshot(&st);
 
@@ -195,6 +200,8 @@ static void upload_fail(upload_result_t *res, const char *code, const char *msg)
 
 static esp_err_t h_upload(httpd_req_t *req)
 {
+    power_mgr_note_activity("http upload");
+
     if (!sd_card_is_mounted()) {
         return send_error(req, "503 Service Unavailable", "sd_unavailable",
                           "SD 卡未挂载，图片无法落盘");
@@ -251,6 +258,7 @@ static esp_err_t h_upload(httpd_req_t *req)
     size_t next_progress = UPLOAD_PROGRESS_STEP;
     int64_t t0 = esp_timer_get_time();
     int timeouts = 0;
+    bool busy_held = false;
 
     if (buf == NULL) {
         upload_fail(&res, "no_memory", "接收缓冲分配失败");
@@ -262,6 +270,10 @@ static esp_err_t h_upload(httpd_req_t *req)
         upload_fail(&res, "sd_write_failed", "无法创建临时文件（卡写保护 / 空间不足？）");
         goto done;
     }
+
+    /* 接收期间禁止 light sleep：TCP 窗口和 SD 写入都不希望被睡眠拖慢 */
+    power_mgr_busy_enter("upload");
+    busy_held = true;
 
     epd_state_upload_begin((uint32_t)total);
     ESP_LOGI(TAG, "开始接收图片：%u 字节", (unsigned)total);
@@ -358,6 +370,10 @@ done:
     const uint32_t ms = (uint32_t)((esp_timer_get_time() - t0) / 1000);
     epd_state_upload_end(res.ok, res.ok ? (uint32_t)total : 0, ms);
 
+    if (busy_held) {
+        power_mgr_busy_exit("upload");
+    }
+
     if (buf != NULL) {
         free(buf);
     }
@@ -417,6 +433,8 @@ done:
 
 static esp_err_t h_history(httpd_req_t *req)
 {
+    power_mgr_note_activity("http history");
+
     cJSON *root = cJSON_CreateObject();
     cJSON_AddBoolToObject(root, "ok", true);
 
@@ -440,6 +458,8 @@ static esp_err_t h_history(httpd_req_t *req)
 
 static esp_err_t h_image_get(httpd_req_t *req)
 {
+    power_mgr_note_activity("http image get");
+
     char file[EPD_NAME_MAX] = "";
     if (!query_value(req, "file", file, sizeof(file)) || !image_store_name_valid(file)) {
         return send_error(req, "400 Bad Request", "bad_file", "缺少或非法的 file 参数");
@@ -479,6 +499,8 @@ static esp_err_t h_image_get(httpd_req_t *req)
 
 static esp_err_t h_display(httpd_req_t *req)
 {
+    power_mgr_note_activity("http display");
+
     if (!sd_card_is_mounted()) {
         return send_error(req, "503 Service Unavailable", "sd_unavailable", "SD 卡未挂载");
     }
@@ -530,6 +552,8 @@ static esp_err_t h_display(httpd_req_t *req)
 
 static esp_err_t h_clear(httpd_req_t *req)
 {
+    power_mgr_note_activity("http clear");
+
     static const struct {
         const char *name;
         uint8_t code;
@@ -578,6 +602,40 @@ static esp_err_t h_clear(httpd_req_t *req)
     return send_json(req, root, "202 Accepted");
 }
 
+/* ---------------- POST /api/v1/power?action=sleep|activity ----------------
+ * 调试用：不用等 60 s 就能验证面板休眠；正常 HTTP 请求本身也算 activity。
+ */
+static esp_err_t h_power(httpd_req_t *req)
+{
+    power_mgr_note_activity("http power");
+
+    char action[16] = "";
+    if (!query_value(req, "action", action, sizeof(action))) {
+        strlcpy(action, "activity", sizeof(action));
+    }
+
+    if (strcasecmp(action, "sleep") == 0) {
+        esp_err_t err = power_mgr_force_sleep();
+        if (err == ESP_ERR_INVALID_STATE) {
+            return send_error(req, "409 Conflict", "busy",
+                              "正在刷屏或上传，不能休眠");
+        }
+        if (err != ESP_OK) {
+            return send_error(req, "503 Service Unavailable", "sleep_failed",
+                              esp_err_to_name(err));
+        }
+    } else if (strcasecmp(action, "activity") != 0) {
+        return send_error(req, "400 Bad Request", "bad_action",
+                          "action 只支持 sleep / activity");
+    }
+
+    cJSON *root = cJSON_CreateObject();
+    cJSON_AddBoolToObject(root, "ok", true);
+    cJSON_AddStringToObject(root, "action", action);
+    epd_state_fill_json(root);
+    return send_json(req, root, "200 OK");
+}
+
 /* ---------------- 启动 ---------------- */
 
 static const httpd_uri_t s_uris[] = {
@@ -588,6 +646,7 @@ static const httpd_uri_t s_uris[] = {
     { .uri = "/api/v1/history",   .method = HTTP_GET,  .handler = h_history,    },
     { .uri = "/api/v1/display",   .method = HTTP_POST, .handler = h_display,    },
     { .uri = "/api/v1/clear",     .method = HTTP_POST, .handler = h_clear,      },
+    { .uri = "/api/v1/power",     .method = HTTP_POST, .handler = h_power,      },
 };
 
 esp_err_t upload_server_start(void)

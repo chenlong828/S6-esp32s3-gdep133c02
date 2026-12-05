@@ -14,7 +14,7 @@
 
 ---
 
-## 1. 三个任务
+## 1. 四个任务
 
 需求里的三段链路在固件里就是三个独立任务，互相只通过队列和一两个状态变量打交道：
 
@@ -37,6 +37,13 @@
                              │ 取最新一张 → 读满 960018 B 到 PSRAM   │
                              │ → CRC/头校验 → init/reinit → DTM/DRF │
                              └─────────────────────────────────────┘
+
+                             ┌─────────────────────────────────────┐
+                             │ 任务 4  power_mgr.c（空闲休眠）       │
+                             │ 空闲 5 s → Wi-Fi MIN_MODEM          │
+                             │ 空闲 60 s → 面板 POF + PWR 断电      │
+                             │ 刷屏/上传期间持 NO_LIGHT_SLEEP       │
+                             └─────────────────────────────────────┘
 ```
 
 | 任务 | 触发 | 阻塞点 | 优先级 |
@@ -44,6 +51,9 @@
 | 1 发现 | 收到 UDP 广播查询 | `recvfrom` | 4 |
 | 2 接收 | 收到 HTTP 请求 | `httpd_req_recv` / SD 写 | 5（httpd 默认） |
 | 3 刷屏 | 队列里有任务 | 面板 BUSY 轮询（**实测 ≈30 s**） | 6 |
+| 4 休眠 | 1 s 周期 | `vTaskDelay` | 2 |
+
+任务 4 的细节见 §12「空闲休眠与唤醒」。
 
 **只刷最新一张**：队列深度 4，刷屏任务每次取完当前任务后会把队列里排队的旧任务都丢掉。
 连续上传三张时，用户要的是最后一张，而不是每张等 30 s。
@@ -170,6 +180,7 @@ I (3102) display: 开机恢复：准备重刷 20261107-153012.bin（960018 字�
 | GET | `/api/v1/history` | 归档列表（文件名倒序） |
 | POST | `/api/v1/display?file=xx.bin` | 重新显示某张归档（202），并把 `current` 指向它 |
 | POST | `/api/v1/clear?color=white` | 整屏单色（202），同时清掉 `current` |
+| POST | `/api/v1/power?action=sleep` | **调试用**：立刻让面板断电休眠；`action=activity` 只重置空闲计时 |
 
 ### 6.1 上传
 
@@ -230,7 +241,7 @@ curl -X POST http://192.168.1.50/api/v1/image \
   "http_port": 80,
   "discovery_port": 3232,
   "panel": { "width": 1200, "height": 1600, "colors": 6,
-             "frame_bytes": 960000, "ready": true },
+             "frame_bytes": 960000, "ready": true, "awake": true },
   "sd": { "mounted": true, "total_bytes": 7861305344, "free_bytes": 7000000000 },
   "display": { "busy": false, "refresh_count": 3,
                "last_refresh_ms": 16520, "last_refresh_uptime_s": 30,
@@ -241,9 +252,20 @@ curl -X POST http://192.168.1.50/api/v1/image \
                "current_bytes": 960018 },
   "upload": { "active": false, "received": 0, "total": 0,
               "ok_count": 3, "fail_count": 0,
-              "last_bytes": 960018, "last_ms": 2210 }
+              "last_bytes": 960018, "last_ms": 2210 },
+  "power": { "state": "sleep", "panel_awake": false,
+             "auto_light_sleep": true, "wifi_min_modem": true,
+             "usb_guard": true, "usb_connected": false,
+             "idle_ms": 65000, "panel_sleep_after_ms": 60000,
+             "sleep_count": 2, "wake_count": 1,
+             "light_sleep_count": 1520, "light_sleep_ms": 68000,
+             "last_wake": "http status" }
 }
 ```
+
+`power.state` 取值：`active`（有任务 / 5 s 内有请求）、`idle`（空闲但面板还没断电）、
+`sleep`（面板已断电）。`light_sleep_count` / `light_sleep_ms` 来自 esp_pm 的
+light sleep 回调，是芯片真的睡下去的直接证据。
 
 上位机就是靠 `display.busy` + `display.current_name` 判断“刷完了没有”。
 
@@ -373,6 +395,11 @@ bytes=960018
 | 队列 | 刷屏期间到达的图按顺序刷完；有多张排队时只刷最新 |
 | 重刷归档 | `POST /api/v1/display?file=` 生效，并把 `current` 指向该文件 |
 | 清屏 | 未在真机验证（会让屏幕变白 30 s，需要时自行点一下） |
+| 空闲休眠 | 空闲 60 s 后 `power.state=sleep`、`panel_awake=false`、`sleep_count+1`，日志 `面板已休眠（PWR=0，画面保留）` |
+| 休眠唤醒（状态查询） | 休眠中 `GET /api/v1/status` 成功返回，`wake_count+1`、`last_wake="http status"`；**面板保持断电**（电子纸画面不受影响） |
+| 休眠唤醒（上传刷新） | 休眠中上传 960 018 B 用 **6165 ms**，随后日志 `面板重新上电` → `重新初始化面板（从断电休眠唤醒）` → 刷新 **30144 ms**，`refresh_count` 递增 |
+| 自动 light sleep | 关闭 USB 保护项的测试构建下，`light_sleep_count` / `light_sleep_ms` 持续增长（20 s 间隔 +696 次、+16.9 s），期间 USB 串口掉线但 HTTP 仍可随时唤醒 |
+| WiFi 省电切换 | 忙时 `PS_NONE`（上传优先），空闲 5 s 后 `MIN_MODEM`，日志可见 `Set ps type: 1` |
 
 ### 上位机
 
@@ -382,7 +409,142 @@ bytes=960018
 - GUI 的点击/拖拽手势无法在本环境自动操作，已用离屏渲染（`--render-crop`）和
   headless 自检覆盖布局与算法路径。
 
-## 12. 上板测试清单
+## 12. 空闲休眠与唤醒
+
+### 12.1 原理：为什么不是 deep sleep
+
+“被 HTTP 请求唤醒”和“ESP32 深睡”不能同时成立：deep sleep 会关掉 Wi-Fi 和大部分
+RAM，HTTP 栈不存在，只能靠 GPIO / RTC 定时器醒来。要保留“随时能被 HTTP 叫醒”，
+必须让 Wi-Fi 保持关联，用 **modem sleep + esp_pm 自动 light sleep**：
+
+| 模式 | 平均电流（ESP32-S3 官方表，160 MHz） | 保持关联 | HTTP 可达 |
+|---|---|---|---|
+| 现状前：`PS_NONE` + 无 PM | 约 90–100 mA（估算） | 是 | 即时 |
+| Modem-sleep | 38.2–40.1 mA（DTIM10–1） | 是 | ≤ 1 个 DTIM |
+| Modem-sleep + DFS | 19.5–20.7 mA | 是 | ≤ 1 个 DTIM |
+| **Auto Light-sleep + Modem-sleep（本方案）** | **0.93–2.45 mA** | **是** | **≤ 1 个 DTIM（约 100–300 ms）** |
+| Deep-sleep | 6.8 µA | 否 | 否（只能定时/按键/外部 GPIO 唤醒） |
+
+> 官方数字来自 ESP-IDF 文档 `low-power-mode-wifi.rst` 的 ESP32-S3 实测表，测试环境
+> 未必含 8 MB octal PSRAM；本板实际值应以功率计为准（见 12.8）。
+
+关键机制：station 进入 PS 模式后，AP 缓存发往它的单播帧并在 TIM/DTIM 中置位；
+芯片在 DTIM 前自动醒来收帧，Wi-Fi 驱动把包交给 lwIP。所以：
+
+- `GET /api/v1/status`、`POST /api/v1/image` → 能唤醒；
+- UDP 广播发现包 `EPD6DISC` → DTIM 后广播，能收到；
+- ICMP ping → 单播缓存，也能唤醒。
+
+**休眠任务不调用 `esp_light_sleep_start()`**：手动睡会绕过 Wi-Fi 的 DTIM 调度，
+先掉关联，也就收不到 HTTP 了。是否真的睡由 `esp_pm` 在系统空闲时决定。
+
+### 12.2 时间线
+
+```
+最后一次活动（HTTP / 发现 / 刷屏 / 上传）
+  │
+  ├─ 0 ~ 5 s     ACTIVE：Wi-Fi PS_NONE，持 NO_LIGHT_SLEEP
+  ├─ 5 ~ 60 s    IDLE：Wi-Fi MIN_MODEM，释放锁，允许自动 light sleep
+  └─ > 60 s      SLEEP：面板 POF + PWR 断电；芯片继续自动 light sleep
+```
+
+- 任何 HTTP 请求或发现包都会重置计时；刷屏/上传期间计时不前进（忙时也不睡）。
+- 状态查询**不会**给面板上电（电子纸断电保画面，查询没必要点亮 1 A 级面板电源）；
+  只有下一次刷屏任务才重新上电+初始化。
+- 两个阈值在 `main/epd_config.h`：`EPD_WIFI_PS_IDLE_MS`、`EPD_PANEL_SLEEP_MS`。
+
+### 12.3 面板休眠/唤醒时序
+
+休眠（`gdep133c02_sleep()`）：
+
+```
+POF(0x02) + 0xA5 → 等 BUSY → CS/DC/RST 拉低 → BUSY 改上拉输入 → PWR(GPIO45) 拉低
+```
+
+- POF 关掉面板内部升压（待机 6.58 µA），PWR 再切负载开关（深睡 0.70 µA 量级）。
+- 断电前把面板侧输入拉低，避免 3.3 V 经面板 ESD 二极管倒灌；BUSY 上拉避免悬空漏电。
+- 电子纸断电保画面，休眠不影响显示内容。
+
+唤醒（`epd_panel_prepare()` → `panel_setup()`）：
+
+```
+PWR 拉高 → 等 50 ms → RST 三段脉冲 → 整套初始化命令 → 正常 DTM/DRF
+```
+
+> 这是本功能修的一个老坑：`panel_setup()` 原来不会重新拉高 PWR，所以直接在两帧之间
+> `sleep()` 会卡 BUSY。现在 `panel_setup()` 会先检查 `s_powered`，必要时上电并等待。
+
+### 12.4 代码位置
+
+| 文件 | 作用 |
+|---|---|
+| `main/power_mgr.c` / `.h` | `esp_pm_configure`、休眠任务、活动/忙碌计数、状态上报、light sleep 回调统计 |
+| `main/GDEP133C02.c` | `panel_setup()` 自动上电；`gdep133c02_sleep()` 断电时序；BUSY 上拉 |
+| `main/epd_panel.c` / `.h` | 面板互斥锁 + `s_asleep` 状态；`epd_panel_sleep()`；prepare 自动唤醒 |
+| `main/display_task.c` | 刷屏前后 `power_mgr_busy_enter/exit`，面板锁包住 prepare+display |
+| `main/upload_server.c` | 每个 handler 入口 `power_mgr_note_activity()`；上传 busy；`POST /api/v1/power` |
+| `main/discovery.c` | 有效发现包算活动 |
+| `main/epd_state.c` / `.h` | `power` 字段与 JSON |
+| `main/epd_config.h` | 阈值、任务栈/优先级、PM 频率范围 |
+| `sdkconfig.defaults` | `CONFIG_PM_ENABLE`、`CONFIG_FREERTOS_USE_TICKLESS_IDLE`、`CONFIG_PM_SLP_IRAM_OPT`、`CONFIG_PM_LIGHT_SLEEP_CALLBACKS`、`CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION` |
+
+### 12.5 调试与状态
+
+```bash
+# 立刻休眠（不用等 60 s）
+curl -X POST "http://<ip>/api/v1/power?action=sleep"
+
+# 只看功耗字段
+curl -s http://<ip>/api/v1/status | \
+  python3 -c "import json,sys; print(json.load(sys.stdin)['power'])"
+```
+
+`power` 字段含义见 §6.2。验收时重点看：
+
+- `state` 会在 `active → idle → sleep` 之间迁移；
+- 面板断电后 `panel.awake=false`、`panel_awake=false`、`sleep_count` 递增；
+- 休眠中发任意请求，`wake_count` 递增、`last_wake` 记录来源，但 `panel_awake` 仍为 false；
+- 关闭 USB 保护项后 `light_sleep_count` / `light_sleep_ms` 持续增长，是芯片真的睡了的证据。
+
+### 12.6 实测（2026-11-07，真机）
+
+| 项 | 结果 |
+|---|---|
+| 空闲 60 s 后 | 日志 `面板已休眠（PWR=0，画面保留）`；`power.state=sleep`、`panel_awake=false`、`sleep_count=1` |
+| 休眠中状态查询 | 成功返回；`wake_count=1`、`last_wake="http status"`、`panel_awake=false`（面板没被点亮） |
+| 休眠中上传 | 960 018 B 用 6165 ms；随后 `面板重新上电` → `重新初始化面板（从断电休眠唤醒）` → 刷新 30144 ms |
+| 自动 light sleep | 测试构建（关 USB 保护）下 20 s 内 `light_sleep_count` +696、`light_sleep_ms` +16.9 s；期间 USB 串口掉线，HTTP 仍正常唤醒 |
+| WiFi 省电 | 忙时 `PS_NONE`；空闲 5 s 后日志 `Set ps type: 1` + `Wi-Fi 省电：MIN_MODEM` |
+| 回归 | 上传时间、刷新时间（29.6–30.1 s）、CRC、`current_name`、开机恢复均与改前一致 |
+
+### 12.7 部署注意
+
+1. **USB 保护项**：`CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y` 时，只要 USB 主机在发
+   SOF（插电脑调试），芯片就不自动睡——这是故意的，否则 light sleep 会让
+   USB-Serial-JTAG 掉线（实测掉线后系统里 `/dev/cu.usbmodem*` 直接消失，需要重插/复位才能恢复）。
+   部署时用**充电器/独立 5 V**（无 USB 枚举）即可正常休眠；也可以用只供电的
+   USB 线。用电脑供电又想要休眠时，把这项设为 `n`，代价是串口监视器可能断。
+2. **`usb_connected` 是启发式**：它基于每 1 ms 的 USB SOF，用 3 个 tick 的容差判断；
+   light sleep 期间 tick 被暂停，这个字段可能短暂失真，不要拿它当硬事实。
+3. **唤醒延迟**：取决于 AP 的 DTIM。本机 AP DTIM=1（beacon 102.4 ms），实测请求
+   即时返回；DTIM=10 时最坏约 1 s。对 3 s 轮询的上位机无感。
+4. **PSRAM**：8 MB octal PSRAM 在 light sleep 中要保持供电，实际电流会高于官方表；
+   用功率计实测，不要直接套 0.93 mA。
+5. **SD 卡**：休眠期间保持挂载（卡空闲电流很小）。长时间空闲后首次上传/刷新会多
+   几十 ms 的卡唤醒时间，可忽略。
+6. **深睡选项**：如果确实要 µA 级 standby，只能改成 deep sleep + 定时/按键唤醒，
+   代价是 HTTP 请求无法直接唤醒（客户端会超时）。当前实现刻意不做。
+
+### 12.8 怎么测电流
+
+1. 用 USB 功率计串在 5 V 供电与板子之间（或用可调电源看平均电流）。
+2. 用**充电器/只供电线**，避免 USB 主机触发保护项；确认 status 里
+   `usb_connected=false` 且 `light_sleep_count` 在持续增长（`usb_guard` 仍可为 true）。
+3. 对比三档：刚启动活跃（`state=active`）、空闲 10 s（`state=idle`）、
+   面板断电后（`state=sleep`）。
+4. 注意刷屏瞬间有约 1 A 脉冲，平均电流要把 30 s 刷新窗口和空闲窗口分开算。
+
+## 13. 上板测试清单
 
 ```bash
 # 0) 先备份整片（首次碰板必做，见 notes/backup.md）
@@ -401,9 +563,24 @@ bytes=960018
 # 4) 看屏幕是否刷新、状态是否正确
 curl -s http://<设备IP>/api/v1/status | python3 -m json.tool
 
-# 5) Swift 上位机
+# 5) 休眠验收（不用等也可以手动触发）
+curl -X POST "http://<设备IP>/api/v1/power?action=sleep"
+curl -s http://<设备IP>/api/v1/status | python3 -c \
+  "import json,sys; print(json.load(sys.stdin)['power'])"
+#   → state=sleep / panel_awake=false / sleep_count+1
+# 再发任意请求，应看到 wake_count+1、last_wake 变化，但 panel_awake 仍为 false
+
+# 6) 休眠中传图，确认面板重新上电并刷新
+./.venv/bin/python host/epd_client.py upload out/genshin01.bin --name wake-test.bin
+#   → 日志：面板重新上电 → 重新初始化面板（从断电休眠唤醒）→ 刷新完成
+
+# 7) Swift 上位机
 cd host/EDPHost && ./build_app.sh release run
 ```
+
+> 用电脑 USB 供电时，`CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y` 会阻止自动 light sleep，
+> 面板休眠仍照常；要看 `light_sleep_count` 增长，请换充电器/只供电线，或临时把该
+> 选项设为 `n`（串口可能掉线，见 §12.7）。
 
 日志里应该依次看到：`SD 卡已挂载` → `图片仓库就绪` → `HTTP 服务已启动` →
 `UDP 发现服务已启动` → `DHCP 成功` → 上传时 `开始接收图片` / `已归档` /
@@ -422,3 +599,9 @@ cd host/EDPHost && ./build_app.sh release run
 | 屏幕一直不刷 | status 里 `panel.ready`；日志有 `BUSY 超时（90000 ms）` 说明面板排线/供电有问题 |
 | 刷完画面方向不对 | 上位机里调「旋转 90°/180°/270°」；面板原生 1200 宽 × 1600 高 |
 | 只想省刷新次数 | 把 `main/epd_config.h` 的 `EPD_BOOT_RESTORE` 改成 0 |
+| 面板不睡 / 一直 `state=idle` | `display.busy` / `upload.active` 是否卡住；`display_task_pending()` 有积压；看日志有没有 `面板休眠失败` |
+| 面板睡了叫不醒 | `wake_count` 有没有涨？`panel.ready` 是否 true？日志有没有 `面板重新上电` |
+| `light_sleep_count` 一直是 0 | 插着电脑 USB（保护项生效，`usb_connected=true`）；或某个任务/PM lock 一直不释放（`esp_pm_dump_locks()` 可排查） |
+| USB 串口在休眠后消失 | 已知行为：light sleep 期间 USB-Serial-JTAG 不工作，重插/复位恢复；调试时保留 `CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y` |
+| 休眠后板载蓝色指示灯还在闪 | 这是板载 **IP5306（U24）电源管理 IC** 的充电/电量指示灯，不是 ESP32 GPIO，也不是休眠状态灯。IP5306 充电时当前电量档的 LED 按约 1.5 Hz 闪烁，充满后常亮；用电池时按电量显示、几秒后熄灭。休眠中 ESP32 的 GPIO 输出是冻结的，所以它不可能由固件驱动 |
+| 蓝色灯旁边的 U20 是什么 | 仓库里只有面板电源原理图（`docs/ESP32-133C02-IL_schematic.pdf` 实际是 13.3E6 电源页），没有板级原理图，无法从文档确认 U20 的网络；从位置和行为看它属于 USB 输入/电源指示，与 MCU 休眠无关 |

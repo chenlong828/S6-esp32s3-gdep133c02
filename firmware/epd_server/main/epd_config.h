@@ -52,6 +52,25 @@
 /* 面板 BUSY 超时后是否重试一次 */
 #define EPD_DISPLAY_RETRY  1
 
+/* ---------------- 空闲休眠 / 电源管理 ----------------
+ *
+ * 没有任务时：先让 Wi-Fi 切到 modem sleep（保持关联，HTTP 仍可达），
+ * 再把面板 POF + 拉低 PWR 彻底断电（画面保留），最后让 esp_pm 自动 light sleep。
+ * 任何 HTTP 请求 / UDP 发现包都会把芯片叫醒，下一次刷屏时面板才重新上电。
+ *
+ * 时间线（从最后一次活动算起）：
+ *   0 ~ 5 s      活跃窗口：Wi-Fi 不省电（PS_NONE），禁止 light sleep
+ *   5 s ~ 60 s   空闲：Wi-Fi 切 MIN_MODEM，释放 PM lock，允许自动 light sleep
+ *   > 60 s       面板断电休眠；芯片继续自动 light sleep
+ */
+#define EPD_POWER_MGR_ENABLE   1
+#define EPD_WIFI_PS_IDLE_MS    5000
+#define EPD_PANEL_SLEEP_MS     60000
+
+/* DFS / light sleep 的 CPU 频率范围（USB-Serial-JTAG 需要 APB 80 MHz，别低于 80） */
+#define EPD_PM_MAX_FREQ_MHZ    160
+#define EPD_PM_MIN_FREQ_MHZ    80
+
 /* ---------------- 资源 ---------------- */
 
 #define EPD_HTTP_TASK_STACK     12288
@@ -61,6 +80,11 @@
 
 #define EPD_DISPLAY_TASK_STACK  8192
 #define EPD_DISPLAY_TASK_PRIO   6
+
+/* 休眠任务：低频轮询即可，空闲判定精度 1 s */
+#define EPD_POWER_TASK_STACK    3072
+#define EPD_POWER_TASK_PRIO     2
+#define EPD_POWER_TASK_PERIOD_MS 1000
 
 /* 路径 / 文件名缓冲上限 */
 #define EPD_NAME_MAX            64

@@ -44,3 +44,18 @@ CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
 # 面板整屏刷新 12~19 s，期间刷屏任务一直占着 CPU 时间片但会阻塞等待 BUSY，
 # 任务看门狗按任务粒度喂；这里放宽到 60 s 避免误判。
 CONFIG_ESP_TASK_WDT_TIMEOUT_S=60
+
+# ---------------- 空闲休眠 / 电源管理 ----------------
+#
+# esp_pm 自动 light sleep：系统空闲时由 IDLE 任务判睡，Wi-Fi 按 DTIM 自动醒来
+# 收包，所以 HTTP 请求 / UDP 发现包都能把系统叫醒（见 main/power_mgr.c）。
+# 刷屏、上传期间代码会持有 ESP_PM_NO_LIGHT_SLEEP，保证面板/SPI 时序不被打断。
+CONFIG_PM_ENABLE=y
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=y
+CONFIG_PM_SLP_IRAM_OPT=y
+CONFIG_PM_LIGHT_SLEEP_CALLBACKS=y
+
+# USB-Serial-JTAG 在 light sleep 下不可用（醒后可能还要重插 USB）。
+# 打开这项：检测到 USB 主机连接时不进入自动 light sleep，方便插电脑调试；
+# 部署时用充电器/独立 5 V 供电、且无 USB 枚举，就会正常睡。
+CONFIG_USJ_NO_AUTO_LS_ON_CONNECTION=y

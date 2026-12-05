@@ -43,6 +43,7 @@
 #include "lwip/sockets.h"
 
 #include "epd_config.h"
+#include "power_mgr.h"
 
 #define DISC_MAGIC        "EPD6DISC"
 #define DISC_MAGIC_LEN    8
@@ -164,6 +165,9 @@ static void discovery_task(void *arg)
         if (!is_query(probe, len)) {
             continue; /* 端口上可能有杂包，静默丢弃 */
         }
+
+        /* 发现包也算唤醒事件：重置空闲计时，避免刚回完包就关面板 */
+        power_mgr_note_activity("discovery");
 
         size_t reply_len = build_reply(probe, reply, sizeof(reply));
         if (reply_len == 0) {

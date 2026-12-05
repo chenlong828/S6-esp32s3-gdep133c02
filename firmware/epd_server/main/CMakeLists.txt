@@ -71,6 +71,7 @@ idf_component_register(
         "epd_state.c"
         "display_task.c"
         "upload_server.c"
+        "power_mgr.c"
         "crc32.c"
     INCLUDE_DIRS "." "${CMAKE_CURRENT_BINARY_DIR}"
     REQUIRES
@@ -83,6 +84,8 @@ idf_component_register(
         esp_driver_spi
         esp_driver_gpio
         esp_driver_sdspi
+        esp_driver_usb_serial_jtag
+        esp_pm
         sdmmc
         fatfs
         json

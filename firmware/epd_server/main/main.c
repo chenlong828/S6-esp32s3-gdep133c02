@@ -31,6 +31,7 @@
 #include "epd_config.h"
 #include "epd_state.h"
 #include "image_store.h"
+#include "power_mgr.h"
 #include "sd_card.h"
 #include "upload_server.h"
 #include "wifi_sta.h"
@@ -100,6 +101,12 @@ void app_main(void)
 
     /* 先起网络：即使面板 / SD 有问题，上位机也能发现设备并看到状态 */
     ESP_ERROR_CHECK(wifi_sta_start(EPD_HOSTNAME));
+
+    /*
+     * 电源管理要在刷屏任务之前就位：开机恢复的那次 30 s 刷新也要持有
+     * NO_LIGHT_SLEEP，否则 light sleep 可能打断面板时序。
+     */
+    ESP_ERROR_CHECK(power_mgr_start());
 
     /* SD 卡：失败不致命，管理接口会报告 sd.mounted=false */
     if (sd_card_mount() == ESP_OK) {

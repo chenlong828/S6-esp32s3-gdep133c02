@@ -26,6 +26,7 @@ void epd_state_init(void)
     configASSERT(s_lock != NULL);
     memset(&s_state, 0, sizeof(s_state));
     s_state.last_display_err = ESP_OK;
+    s_state.power.state = EPD_POWER_ACTIVE;
     ESP_LOGI(TAG, "状态模块就绪");
 }
 
@@ -129,6 +130,25 @@ void epd_state_upload_end(bool ok, uint32_t bytes, uint32_t ms)
     unlock();
 }
 
+void epd_state_set_power(const epd_power_info_t *info)
+{
+    if (info == NULL) {
+        return;
+    }
+    lock();
+    s_state.power = *info;
+    unlock();
+}
+
+static const char *power_state_name(epd_power_state_t state)
+{
+    switch (state) {
+    case EPD_POWER_IDLE:  return "idle";
+    case EPD_POWER_SLEEP: return "sleep";
+    default:              return "active";
+    }
+}
+
 static void mac_string(char *buf, size_t len)
 {
     uint8_t mac[6] = { 0 };
@@ -173,6 +193,7 @@ void epd_state_fill_json(cJSON *root)
     cJSON_AddNumberToObject(panel, "colors", 6);
     cJSON_AddNumberToObject(panel, "frame_bytes", 960000);
     cJSON_AddBoolToObject(panel, "ready", st.panel_ready);
+    cJSON_AddBoolToObject(panel, "awake", st.power.panel_awake);
 
     cJSON *sd = cJSON_AddObjectToObject(root, "sd");
     cJSON_AddBoolToObject(sd, "mounted", st.sd_mounted);
@@ -198,4 +219,19 @@ void epd_state_fill_json(cJSON *root)
     cJSON_AddNumberToObject(up, "fail_count", st.upload_fail_count);
     cJSON_AddNumberToObject(up, "last_bytes", st.last_upload_bytes);
     cJSON_AddNumberToObject(up, "last_ms", st.last_upload_ms);
+
+    cJSON *power = cJSON_AddObjectToObject(root, "power");
+    cJSON_AddStringToObject(power, "state", power_state_name(st.power.state));
+    cJSON_AddBoolToObject(power, "panel_awake", st.power.panel_awake);
+    cJSON_AddBoolToObject(power, "auto_light_sleep", st.power.auto_light_sleep);
+    cJSON_AddBoolToObject(power, "wifi_min_modem", st.power.wifi_min_modem);
+    cJSON_AddBoolToObject(power, "usb_guard", st.power.usb_guard);
+    cJSON_AddBoolToObject(power, "usb_connected", st.power.usb_connected);
+    cJSON_AddNumberToObject(power, "idle_ms", st.power.idle_ms);
+    cJSON_AddNumberToObject(power, "panel_sleep_after_ms", EPD_PANEL_SLEEP_MS);
+    cJSON_AddNumberToObject(power, "sleep_count", st.power.sleep_count);
+    cJSON_AddNumberToObject(power, "wake_count", st.power.wake_count);
+    cJSON_AddNumberToObject(power, "light_sleep_count", st.power.light_sleep_count);
+    cJSON_AddNumberToObject(power, "light_sleep_ms", st.power.light_sleep_ms);
+    cJSON_AddStringToObject(power, "last_wake", st.power.last_wake);
 }

@@ -80,6 +80,7 @@ enum {
 static const char *TAG = "GDEP133C02";
 static spi_device_handle_t s_spi = NULL;
 static uint8_t *s_dma_buf = NULL;
+static bool s_powered; /* EPD_PWR_PIN 是否已拉高（休眠后为 false） */
 
 /* ---------------- 底层收发 ---------------- */
 
@@ -209,7 +210,8 @@ esp_err_t gdep133c02_init(void)
     gpio_config_t busy = {
         .pin_bit_mask = (1ULL << EPD_BUSY_PIN),
         .mode = GPIO_MODE_INPUT,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
+        /* 上拉：面板断电后 BUSY 悬空时读为「不忙」，也避免输入级漏电 */
+        .pull_up_en = GPIO_PULLUP_ENABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type = GPIO_INTR_DISABLE
     };
@@ -221,6 +223,7 @@ esp_err_t gdep133c02_init(void)
     gpio_set_level(EPD_DC_PIN, 1);
     gpio_set_level(EPD_PWR_PIN, 1);
     gpio_set_level(EPD_RST_PIN, 1);
+    s_powered = true;
 
     spi_bus_config_t buscfg = {
         .mosi_io_num = EPD_MOSI_PIN,
@@ -254,6 +257,17 @@ esp_err_t gdep133c02_init(void)
 /* 复位 + 整套初始化命令；多帧轮播时每帧前重跑一次（与厂家 13.3" 示例一致） */
 static esp_err_t panel_setup(void)
 {
+    /*
+     * 面板可能刚被 gdep133c02_sleep() 断电：先把负载开关拉高，
+     * 等电源稳定后再复位，否则 RST/BUSY 时序会落在没电的面板上。
+     */
+    if (!s_powered) {
+        gpio_set_level(EPD_PWR_PIN, 1);
+        s_powered = true;
+        vTaskDelay(pdMS_TO_TICKS(50));
+        ESP_LOGI(TAG, "面板重新上电");
+    }
+
     reset_panel();
     esp_err_t err = wait_busy_release();
     if (err != ESP_OK) return err;
@@ -438,7 +452,11 @@ esp_err_t gdep133c02_clear(uint8_t color)
 
 esp_err_t gdep133c02_sleep(void)
 {
-    /* POF(0x02) + 0xA5 关电源，再拉低面板供电（沿用 7.09" 已验证的收尾方式） */
+    if (!s_powered) {
+        return ESP_OK; /* 已经断电 */
+    }
+
+    /* POF(0x02) + 0xA5 关内部升压，与两份厂家示例一致（真机已验证） */
     cs_all(0);
     esp_err_t err = send_command(CMD_POF);
     if (err == ESP_OK) {
@@ -451,7 +469,19 @@ esp_err_t gdep133c02_sleep(void)
     if (err != ESP_OK) return err;
 
     vTaskDelay(pdMS_TO_TICKS(20));
+
+    /*
+     * 断电前把面板侧输入拉低，避免 3.3 V 经面板 ESD 二极管倒灌；
+     * BUSY 已配置上拉，断电后读到的是确定电平。
+     */
+    gpio_set_level(EPD_CS_M_PIN, 0);
+    gpio_set_level(EPD_CS_S_PIN, 0);
+    gpio_set_level(EPD_DC_PIN, 0);
+    gpio_set_level(EPD_RST_PIN, 0);
+
     gpio_set_level(EPD_PWR_PIN, 0);
-    ESP_LOGI(TAG, "面板已休眠");
+    s_powered = false;
+
+    ESP_LOGI(TAG, "面板已休眠（PWR=0，画面保留）");
     return ESP_OK;
 }
