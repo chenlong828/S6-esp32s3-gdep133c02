@@ -1,5 +1,7 @@
 # B 套色卡规格（B1 / B2）
 
+> 状态：**历史**。B 套是第一批实验卡，已被 P64C 取代；对应 JSON 已移到 `cards/archive/`，本文保留规格说明。
+
 > 只做规格，未改固件、未烧录、未占用串口。表文件在 `cards/tables/`，JSON 在 `cards/`。
 > 面板：GDEP133C02；一遍 8 槽；码 0 = 保持；两遍编辑 = 8×8 = 64 组合。
 
@@ -143,10 +145,10 @@ PLL 帧长：`PLL2=20.1ms / PLL3=15.6 / PLL4=13.5 / PLL5=11.9 / PLL6=10.2 / PLL7
 ## 7. 文件
 
 ```
-cards/B1.json        两遍口径：4 先验 × 8×8，seg/code + seg3/code3
-cards/B2.json        两遍口径：6 先验 × 8×5 + 16 对照
-cards/B1_1seg.json   一格一段变体（8 段 × 8 码）
-cards/B2_1seg.json   一格一段变体（8 段 × 5 码）
+cards/archive/B1.json        两遍口径：4 先验 × 8×8，seg/code + seg3/code3
+cards/archive/B2.json        两遍口径：6 先验 × 8×5 + 16 对照
+cards/archive/B1_1seg.json   一格一段变体（8 段 × 8 码）
+cards/archive/B2_1seg.json   一格一段变体（8 段 × 5 码）
 cards/tables/bluew2.bin, mono1.bin
 ```
 

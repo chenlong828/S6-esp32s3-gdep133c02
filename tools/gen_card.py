@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""把 16×16 色卡规格（cards/*.json）编译成固件用的 C 数据。
+"""把色卡规格（cards/*.json，8×8 或 16×16）编译成固件用的 C 数据。
 
 色卡规格：
 {
@@ -14,7 +14,7 @@
 - 每格 prior 0-7、seg 段号、code 0-7；没写的格子默认 prior=1、seg=0、code=0（保持）。
 
 用法：
-  ./.venv/bin/python tools/gen_card.py cards/B1.json
+  ./.venv/bin/python tools/gen_card.py cards/P64C.json
 输出：
   firmware/lut_probe/main/card_data.c / card_data.h
 """
