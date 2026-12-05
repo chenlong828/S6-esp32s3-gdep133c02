@@ -196,3 +196,30 @@ grep -ho 'out/[A-Za-z0-9_/.-]*\.[a-z]*' notes/*.md | sort -u | while read f; do
 # 3) 体积复核
 du -sh out/ firmware/ host/ .venv-cad 2>/dev/null
 ```
+
+---
+
+## 8. 执行记录（2026-12-05 当天完成）
+
+| 项 | 动作 | 结果 |
+|---|---|---|
+| C1 | 提交三天的产出 | 4 个 commit + 1 个索引 commit，已推送 GitHub |
+| C2 | `cards/` 归档 | 7 个被取代的卡进 `archive/`，新增 `cards/README.md` |
+| C3 | 笔记分目录 | 27 篇 → `platform` / `waveform` / `native-color` / `dither`，44 处引用已改，46 条链接 0 死链 |
+| C4 | 删 `.venv-cad` | −634 MB；`.cache-cad` 保留（5 个制卡脚本的依赖） |
+| A2/A3/A4/A5 | 索引与结论修正 | `tools/README.md` 新建；README 的抖动结论改为「实测色 + 色域映射」；4 处已删文件在笔记里标注；三篇互加后续链接 |
+| B1 | 删 probe 中间图 | −122 MB（92 张；**CP64C / CA2 两套 normalized 保留**，它们是色板取样的基准图） |
+| B2 | 删抖动缓存 | −70 MB（38 个 `.idx.npy`） |
+| B3 | 瘦身对照目录 | −63 MB（7 个目录只留 `metrics.json` + 结论拼图 + 关键变体图 ≈ 20 MB） |
+| B4 | 删构建目录 | −253 MB（`lut_probe/build`、`EDPHost/.build`、`enclosure/build`） |
+| B5 | 删截图与未引用的 `image.h` | −40 MB |
+| B6 | 删两份旧 SD 镜像 | −7.3 MB |
+
+**仓库：1.6 GB → 467 MB。**
+
+### 仍然保留的中间件（下次可继续看）
+
+- `out/probe/*.jpg`（48 张面板照片，7.9 MB）：**唯一不可再生的证据**，别删。
+- `out/probe/*/cells.json` + `out/calib/*.json`：测量与色板的原始数据。
+- `out/calib` 顶层的旧预览图（`dscf1226_p64*.png`、`ppt02_p64*.png` 等，约 3 MB）：结论已被推翻，但留着作对照。
+- `backups/factory-16mb-*.bin`（16 MB）：出厂固件整片备份，删了就找不回。
