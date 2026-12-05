@@ -28,7 +28,7 @@
 | `images/` | 78 MB | 12 | 个人照片，`gitignore` |
 | `enclosure/` | 30 MB | — | 其中 `build/` 30 MB |
 | `backups/` | 27 MB | — | 出厂固件 16 MB + 3 份 SD 镜像（各 3.7 MB） |
-| `.cache-cad` | 22 MB | — | 外部参考仓库克隆，`gitignore` |
+| `.cache-cad` | 22 MB | — | 外部参考仓库克隆，**被 5 个制卡脚本导入，不能删** |
 | `vendor/` | 17 MB | — | 厂家示例源码 |
 | `cards/` | 248 KB | 16 | 卡规格，**未入库** |
 | `notes/` | 344 KB | 28 | 27 篇笔记 + archive 1 篇，**14 篇未入库**（含本计划） |
@@ -89,6 +89,14 @@
 
 ---
 
+> **C 档执行记录（12-05）**
+> - C1 已提交并推送：4 个 commit（笔记+工具 / 色卡+探针固件 / epd_server 休眠 / 外壳）。
+> - C2 已归档：`cards/archive/` 收 7 个被取代的卡，新增 `cards/README.md` 索引。
+> - C3 已执行：`notes/` 拆成 platform / waveform / native-color / dither，新增 `notes/README.md`，
+>   44 处路径引用已同步，38 条 md 链接 0 死链。
+> - C4 已执行：删除 `.venv-cad`（634 MB）；`.cache-cad` 保留（是依赖，不是缓存）。
+> - C5 决定：`images/` 留在仓库（已 gitignore）。
+
 ## 3. 目标结构
 
 ```
@@ -147,7 +155,7 @@ out/                                           ← 只当"临时区"，不留结
 | C1 | **两天的工作怎么提交？** | 拆 3 个 commit：① `notes/` 14 篇 + README 更新 ② `tools/` 19 个脚本 + tools/README ③ `cards/` + `firmware/lut_probe/` + `epd_server` 的 power_mgr。历史更清楚，也方便回退 |
 | C2 | `cards/` 里的历史卡（P64/P64B/B1/B2/test）怎么办 | 移到 `cards/archive/`，`P64C` 留在顶层当现行 |
 | C3 | `notes/` 要不要按主题分目录 | **建议不分**：25 处交叉链接，收益不抵成本；用 A1 的索引代替 |
-| C4 | `.venv-cad` 634 MB 留不留 | 只在出外壳 STL 时用（最近一次 11-11）。不出外壳时可删，要用时重建 |
+| C4 | `.venv-cad` 634 MB 留不留 | **已执行（12-05）**：删除；重建命令写进 `enclosure/README.md` §8 |
 | C5 | `images/` 78 MB 个人照片 | 已 gitignore；若嫌仓库占地方，可移到仓库外的 `~/Pictures/epd-test/`，笔记里改路径 |
 
 ---

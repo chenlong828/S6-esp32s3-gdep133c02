@@ -101,14 +101,24 @@ z=16.4 └────────── 背面（挂墙）
 
 ## 8. 命令
 
+模型环境只服务这个文件夹，**平时不保留**（634 MB）。要用时重建一次：
+
 ```bash
-# 建模环境（已建好，装了 build123d）
-.venv-cad/bin/python enclosure/frame.py --report   # 只跑自检
+# 一次性：建 venv 并装 build123d（约 3–5 min，走 uv 的国内镜像）
+uv venv .venv-cad --python 3.12
+uv pip install --python .venv-cad/bin/python build123d
+
+# 出模型
+.venv-cad/bin/python enclosure/frame.py --report   # 只跑自检（体积/重量）
 .venv-cad/bin/python enclosure/frame.py            # 导出 build/frame_front|back.stl/.step
 
 # 预览图（SVG → PNG 需要本机 Chrome）
 XDG_CACHE_HOME=$PWD/.cache-cad .venv-cad/bin/python enclosure/preview.py
 ```
+
+> `.cache-cad/`（22 MB）**不要删**：`tools/gen_card.py`、`make_edit_table.py` 等 5 个脚本
+> 从 `.cache-cad/ref/epaper-lut-research/tools` 导入波形工具，删了制卡脚本就跑不起来。
+> `.venv-cad/` 与 `.cache-cad/` 都已在 `.gitignore` 里。
 
 导出物：`enclosure/build/frame_front.stl`、`frame_front.step`、`frame_back.stl`、`frame_back.step`。
 STL 是打印姿态（贴床面 z=0），STEP 是装配姿态（两件 z 位置对得上，可直接在 FreeCAD 里看配合）。
