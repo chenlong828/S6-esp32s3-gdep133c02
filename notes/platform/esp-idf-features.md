@@ -410,4 +410,4 @@ xQueueSend(s_frame_q, &msg, portMAX_DELAY);
 - 厂家示例 `vendor/gdep133c02/GDEP133C02/main/*`（只有 SPI/GPIO/EPD）
 - 本工程 `firmware/e6_epd/sdkconfig`（双核、100 Hz、看门狗、PSRAM、WDT 等）
 - ESP-IDF v5.4.4 本地源码：`components/*`、`examples/*`、`components/freertos/config/include/freertos/FreeRTOSConfig.h`
-- 出厂固件字符串分析 `notes/board-check.md`（Arduino、SD 播放、`/images.bin`）
+- 出厂固件字符串分析 `notes/platform/board-check.md`（Arduino、SD 播放、`/images.bin`）

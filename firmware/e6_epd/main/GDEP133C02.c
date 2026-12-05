@@ -5,7 +5,7 @@
  * 传输骨架、双 CS 时序、错误处理沿用 7.09" 版本；
  * 初始化参数整组换成 13.3" 参考设计（vendor/gdep133c02）的值。
  *
- * 与 7.09" 的关键差异（见 notes/analysis.md §5）：
+ * 与 7.09" 的关键差异（见 notes/platform/analysis.md §5）：
  *   AN_TM  C0 1E 1E CE CE CE 15 15 55   （7.09 是 00 0C 0C D9 DD DD ...）
  *   PSR    DF 69                        （7.09 是 DF 6B）
  *   CDI    F7                           （7.09 是 37）

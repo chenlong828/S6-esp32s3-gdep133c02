@@ -107,6 +107,6 @@ int n = snprintf(out, out_len, "%s/%s", SD_CARD_MOUNT_POINT, rel);
 
 ## 7. 相关文件
 
-- 固件说明：[`firmware/sd_bridge/README.md`](../firmware/sd_bridge/README.md)
+- 固件说明：[`firmware/sd_bridge/README.md`](../../firmware/sd_bridge/README.md)
 - 上位机：[`host/sd_bridge.py`](../host/sd_bridge.py)
-- 出厂备份与恢复：[`notes/backup.md`](backup.md)
+- 出厂备份与恢复：[`notes/platform/backup.md`](backup.md)

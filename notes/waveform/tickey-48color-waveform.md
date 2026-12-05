@@ -240,7 +240,7 @@ Modos 文档给的路子，按可行性排序：
 >
 > 但"48 色"仍然很难，**卡点换了**：不是表改不了，而是我们的像素只有 **8 条轨迹**可选
 > （无控制器屏是每像素每帧 16 档电压）。可达色数 ≈ 轨迹数 × 先验可分辨档数，实测参考项目
-> 单遍 35 态、两遍 31–37 态。详见 [native-color-roadmap.md](native-color-roadmap.md)。
+> 单遍 35 态、两遍 31–37 态。详见 [native-color-roadmap.md](../native-color/native-color-roadmap.md)。
 
 ---
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把 tools/make_edit_table.py 里所有 preset 反解成可读的轨迹字典。
 
-用法： ./.venv/bin/python tools/dump_waveform_library.py -o notes/waveform-library.md
+用法： ./.venv/bin/python tools/dump_waveform_library.py -o notes/waveform/waveform-library.md
 """
 from __future__ import annotations
 import argparse, os, sys

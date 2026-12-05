@@ -78,7 +78,7 @@
   `tools/dither.py` 这一批。
 - `README.md`「关键结论」里这条**已被推翻**：
   「抖动要对着面板实测色算误差（红 160,32,32…）」——实测证明 6 个名义色并不是屏上色，
-  现在的做法是「64 个实测色 + 色域映射」，见 `notes/dither-6c-vs-64c-2026-12-05.md`。
+  现在的做法是「64 个实测色 + 色域映射」，见 `notes/dither/dither-6c-vs-64c-2026-12-05.md`。
 - 7 处引用指向已删文件（`out/probe/serial*.log`、`out/probe/matrix_map.png`、`out/bench.log` 等）。
 
 ### P4 · 工具职责重叠、命名不统一

@@ -2,7 +2,7 @@
 
 > 本文是当晚所有实测的**结论留档**。原始照片与串口日志（`images/*-2026-12-03.jpg`、`out/probe/`）
 > 已按要求清理，数字与判断都在这里。校准表仍在 `out/calib/`。
-> 相关：[lut-probe-2026-12-03.md](lut-probe-2026-12-03.md)、[native-color-roadmap.md](native-color-roadmap.md)
+> 相关：[lut-probe-2026-12-03.md](../waveform/lut-probe-2026-12-03.md)、[native-color-roadmap.md](native-color-roadmap.md)
 
 ---
 

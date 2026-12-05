@@ -5,7 +5,7 @@
 > 来源：`session-b4216dd6-d396-4cec-9f4a-999e520c8661`（2026-12-03 00:05 — 12-04 01:19）
 > 对象：GDEP133C02 13.3"（1600×1200，双 IC）+ ESP32-S3 开发板
 > 口径：除非特别说明，颜色差异一律用 **CIEDE2000，ΔE00 > 5** 计"可分辨"；相机相对、同一张照片内比较
-> 相关笔记：[lut-probe-2026-12-03.md](lut-probe-2026-12-03.md)、[native-color-roadmap.md](native-color-roadmap.md)、[native-color-progress.md](native-color-progress.md)、[waveform-search-matrix.md](waveform-search-matrix.md)、[s6-waveform-format.md](s6-waveform-format.md)
+> 相关笔记：[lut-probe-2026-12-03.md](../waveform/lut-probe-2026-12-03.md)、[native-color-roadmap.md](native-color-roadmap.md)、[native-color-progress.md](native-color-progress.md)、[waveform-search-matrix.md](../waveform/waveform-search-matrix.md)、[s6-waveform-format.md](../waveform/s6-waveform-format.md)
 
 ---
 
@@ -331,7 +331,7 @@ make_chart / make_chart3 / gen_layout
 | 校准/渲染 | `tools/calibrate.py`（48 格→调色板）、`render_native.py`（无抖动渲染 + 色卡） |
 | 串口 | `tools/probe_parse.py`、`serial_capture.py` |
 | 数据 | `out/calib/calib48.json`、`palette24.json`、`palette24_verify.json`；`firmware/lut_probe/main/chart/layout.json`、`t2.bin` |
-| 文档 | `notes/lut-probe-2026-12-03.md`、`native-color-roadmap.md`、`native-color-progress.md`、`waveform-search-matrix.md`、`s6-waveform-format.md`、`lut-research-review.md`、`tickey-48color-waveform.md` |
+| 文档 | `notes/waveform/lut-probe-2026-12-03.md`、`native-color-roadmap.md`、`native-color-progress.md`、`waveform-search-matrix.md`、`s6-waveform-format.md`、`lut-research-review.md`、`tickey-48color-waveform.md` |
 
 已实刷复测：24 色原生渲染（无抖动）+ 底部 24 色卡；已算出但未实刷：48 色 / 64 色调色板。
 

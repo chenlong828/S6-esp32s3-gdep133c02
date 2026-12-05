@@ -93,7 +93,7 @@ cd firmware/sd_bridge && idf.py -p /dev/cu.usbmodem1101 flash && cd ../..
 SD 速率：10 MHz 427.6 KiB/s；20 MHz 528.7 KiB/s（+24%）；40 MHz 挂载失败（`ESP_ERR_INVALID_RESPONSE`）。
 面板尺寸路径的抖动阶段是最大 CPU 项（2.54 s，约 1.32 µs/像素）。
 
-完整分析、颜色占比对拍和优化建议见 [`notes/jpg2bin-bench.md`](../../notes/jpg2bin-bench.md)。
+完整分析、颜色占比对拍和优化建议见 [`notes/dither/jpg2bin-bench.md`](../../notes/dither/jpg2bin-bench.md)。
 
 ---
 

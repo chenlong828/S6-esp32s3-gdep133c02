@@ -90,7 +90,7 @@ python -m epdlut.timing  out.bin --panel 7.09 --pll 04    # 离线预测 BUSY
 - `recipe replica`：把原厂表**逐字节复刻**成一张自定义表 → 上传后应与原厂全刷一致（色差 ≤ 0.4 dE00）。
   这是**验收上传通路的唯一标准**：复刻对不上，后面全都别谈。
 - `lint`：DC 平衡闸门（S6 要求每个用到的槽 |q| ≤ 1 个 S 帧），外加死锁形态、禁用字节检查。
-- `timing`：从表字节 + PLL 离线算刷新时长（跟我们 `notes/port-13.3.md` 待确认第 2 条直接对应）。
+- `timing`：从表字节 + PLL 离线算刷新时长（跟我们 `notes/platform/port-13.3.md` 待确认第 2 条直接对应）。
 - `compress`：800 B 表 deflate 后中位数只有 **38 B**——我们 8 MB flash 放几十张表毫无压力。
 
 我在本地跑过：`python3 -m unittest discover -s ../tests`（系统 Python 3.9.6 可跑）16 个用例
@@ -129,7 +129,7 @@ python -m epdlut.timing  out.bin --panel 7.09 --pll 04    # 离线预测 BUSY
 | 项 | 我们（13.3" GDEP133C02） | 它的 7.09" 样机（GDEB0709E01） |
 |---|---|---|
 | 分辨率 / 布局 | 1600×1200，双 IC，4bpp，960 000 B，每颗 600 列 | **完全相同**（1200×1600，282 PPI，双 IC） |
-| 开发板 | ESP32-133C02-IL | **同一块板**（同 pinout，见 `notes/analysis.md` §3） |
+| 开发板 | ESP32-133C02-IL | **同一块板**（同 pinout，见 `notes/platform/analysis.md` §3） |
 | 命令集 | PSR/PWR/POF/PON/BTST/DTM/DRF/CDI/TRES | 相同 + PLL/POFS/DCDC/CMDA4 |
 | PSR | `DF 69`（OTP 模式） | `DF 69` → 选择位 `DF E9` 切寄存器表 |
 | CDI | `F7` | `F7` = 不驱动边框 |
@@ -148,7 +148,7 @@ python -m epdlut.timing  out.bin --panel 7.09 --pll 04    # 离线预测 BUSY
 1. **刷新时长 = 最长块**：想快就砍帧，不用碰电压。
 2. **hold 码 4/7**：S6 局部刷的"区域窗口"其实是"把不变像素写成 hold 码"，不需要额外窗口命令。
 3. **lean cycle 与 heavy cycle**：局部刷时**不要每次 init/RST**（它会洗掉保持区的墨），每次只写表 + PWR + VDCS + 刷新 + POF。
-   ⚠️ 我们现在的多帧路径是**每帧 `gdep133c02_reinit()`**（`notes/port-13.3.md`），正是它说的 heavy cycle。
+   ⚠️ 我们现在的多帧路径是**每帧 `gdep133c02_reinit()`**（`notes/platform/port-13.3.md`），正是它说的 heavy cycle。
 4. **每次刷完必须 `POF 02 00`**：裸 `02` 在 7.3" 上被忽略，±15 V 会一直挂着。
 5. **上传表与刷新之间不许读温度**（`0x40` 会重载 `0x20`）。
 6. **更新预算**：每 ~10 次快速/局部刷之后补一次原厂全刷；重负载用完后 2–3 次全刷再停放。
@@ -242,7 +242,7 @@ RST 时自己按锁存的温度挑一档原厂表播放。所以：
 - **第 0 步（只读，半天）**：给驱动加 SPI 读 + `0x40`（TSC）、`0x20`、`0xA1`、`0x93` 探测固件，
   把读回结果 dump 成文件。若连 `0x20` 都读不到，整条路基本关闭，损失只是半天。
 - **第 1 步（试探，半天）**：单独发 `0x30`（`04` / `05` / `08`）做一次原厂全刷，量 BUSY 时间与画面。
-  若时长按 20.35→13.6→12.0 ms 的比例下降，就白拿 −25% ~ −40%，直接更新 `notes/port-13.3.md` 待确认第 2 条。
+  若时长按 20.35→13.6→12.0 ms 的比例下降，就白拿 −25% ~ −40%，直接更新 `notes/platform/port-13.3.md` 待确认第 2 条。
 - **第 2 步（复刻，1–2 天）**：用读回的原厂表跑 `recipe replica`，置选择位上传，与原厂全刷对比。
   **这一步是分水岭**：通过 = 拿到"自己造波形"的能力；不通过 = 这条路对 13.3" 关闭。
 - **第 3 步（快速全刷，1–2 周）**：在复刻表上删 shake 行、按本屏重标成形轨迹，用残影表 + 相机/分光计验收。
@@ -282,13 +282,13 @@ RST 时自己按锁存的温度挑一档原厂表播放。所以：
 - 安全规则 <https://github.com/jonasniesner/epaper-lut-research/blob/main/docs/safety.md>
 - 结论文号索引（R-xxxx） <https://github.com/jonasniesner/epaper-lut-research/blob/main/docs/results.md>
 - 仓库内其他相关：`tools/epdlut/`、`luts/manifest.json`、`recipes/*.json`、`docs/compression.md`
-- 相关工作：Nic Limper（JD7601）；本项目已有 `notes/tickey-48color-waveform.md`（讲的是无控制器 + 主控自己播波形，
+- 相关工作：Nic Limper（JD7601）；本项目已有 `notes/waveform/tickey-48color-waveform.md`（讲的是无控制器 + 主控自己播波形，
   与本文的"控制器内置 LUT 覆盖"是两条不同路线，互补）
 
 ## 9. 与本项目其它 note 的关系
 
-- `notes/port-13.3.md` 待确认 **第 2 条**（"刷新时间是否还能压，13.3" 没有 PLL 命令"）——本文 §3 C 级第 1 行直接回答了一半：
+- `notes/platform/port-13.3.md` 待确认 **第 2 条**（"刷新时间是否还能压，13.3" 没有 PLL 命令"）——本文 §3 C 级第 1 行直接回答了一半：
   7.09" 同代控制器靠 `0x30` 就能提速，"参考设计没发这条命令"不等于"芯片不支持"，值得一试。
-- `notes/analysis.md` §5 的命令 diff 是本文 §2 对照表的基础。
-- `notes/tickey-48color-waveform.md` 讲"主控自己播波形"（无控制器路线），本文讲"覆盖控制器里的 LUT"（有控制器路线）。
+- `notes/platform/analysis.md` §5 的命令 diff 是本文 §2 对照表的基础。
+- `notes/waveform/tickey-48color-waveform.md` 讲"主控自己播波形"（无控制器路线），本文讲"覆盖控制器里的 LUT"（有控制器路线）。
   我们不换屏，所以后者是唯一可行的方向。

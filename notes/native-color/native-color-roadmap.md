@@ -1,7 +1,7 @@
 # 原生多色路线：12 → 24 → 48（材料线索 + 可执行路径）
 
 > 目标：**不靠 6 色抖动**，让面板原生呈现更多颜色层次，从 12 色起步，逐步到 24、48。
-> 日期：2026-12-03　｜　前提：寄存器波形表**已实测可用**（见 [lut-probe-2026-12-03.md](lut-probe-2026-12-03.md)）
+> 日期：2026-12-03　｜　前提：寄存器波形表**已实测可用**（见 [lut-probe-2026-12-03.md](../waveform/lut-probe-2026-12-03.md)）
 > 本文是"现有材料里有什么线索 + 由此推出的可行路径"，不是已验证结论。标 `(待测)` 的都要上板。
 
 ---
@@ -46,7 +46,7 @@
 
 ### 1.3 我们自己的笔记：别家是怎么到几十色的
 
-`notes/tickey-48color-waveform.md` §4 已经总结过：
+`notes/waveform/tickey-48color-waveform.md` §4 已经总结过：
 
 - Spectra 6 被 E Ink 用**新版波形**从 6 色提到 **10 色**（同一块屏）→ 颜色数不是面板硬指标；
 - Gallery Palette 出厂 7 色，Wenting Zhang 改波形做到 **512 色**；
@@ -275,8 +275,8 @@ A 与 B 合并成一张 **6 行 × 8 列跃迁矩阵**（列 4/7 即 A 的活性
 
 ## 7. 参考
 
-- [lut-probe-2026-12-03.md](lut-probe-2026-12-03.md)：寄存器表可写、帧长、不可读原厂表
-- [s6-waveform-format.md](s6-waveform-format.md)：800 B 表逐字段
-- [lut-research-review.md](lut-research-review.md)：参考仓库总览
-- [tickey-48color-waveform.md](tickey-48color-waveform.md)：无控制器路线（对比用）
+- [lut-probe-2026-12-03.md](../waveform/lut-probe-2026-12-03.md)：寄存器表可写、帧长、不可读原厂表
+- [s6-waveform-format.md](../waveform/s6-waveform-format.md)：800 B 表逐字段
+- [lut-research-review.md](../waveform/lut-research-review.md)：参考仓库总览
+- [tickey-48color-waveform.md](../waveform/tickey-48color-waveform.md)：无控制器路线（对比用）
 - 参考仓库 R-id：R-0012 / R-0037 / R-0099 / R-0100 / R-0208 / R-0210 / R-0213 / R-0214 / R-0216

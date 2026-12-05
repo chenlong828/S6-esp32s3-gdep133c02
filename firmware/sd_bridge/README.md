@@ -141,4 +141,4 @@ cd firmware/e6_epd
 idf.py -p /dev/cu.usbmodem1101 flash
 ```
 
-分区表不同（e6_epd 使用自己的 `partitions.csv`），`idf.py flash` 会同时写 bootloader、分区表和应用；整片出厂备份见 `notes/backup.md`。
+分区表不同（e6_epd 使用自己的 `partitions.csv`），`idf.py flash` 会同时写 bootloader、分区表和应用；整片出厂备份见 `notes/platform/backup.md`。

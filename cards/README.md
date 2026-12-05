@@ -10,7 +10,7 @@
 | `tables/bluew2.bin`、`tables/mono1.bin` | 两张 800 B 波形表（8 槽），卡规格引用的编辑遍 | 现行 |
 
 色板的实测数据在 `out/probe/CP64C/cells.json`（屏上每格中位 RGB），
-选色与评估见 [../notes/dither-6c-vs-64c-2026-12-05.md](../notes/dither-6c-vs-64c-2026-12-05.md)。
+选色与评估见 [../notes/dither-6c-vs-64c-2026-12-05.md](../notes/dither/dither-6c-vs-64c-2026-12-05.md)。
 
 ## 2. 候选池（选色的数据来源，不是待刷的卡）
 

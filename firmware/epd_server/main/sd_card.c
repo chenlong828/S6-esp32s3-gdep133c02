@@ -5,7 +5,7 @@
  *   CS=IO15, MOSI=IO3, MISO=IO5, SCK=IO8，无卡检测、无写保护。
  * EPD 占 SPI2，所以 SD 用 SPI3。
  *
- * 与 sd_bridge 一致：10 MHz（20 MHz 可读但边界不稳，见 notes/jpg2bin-bench.md），
+ * 与 sd_bridge 一致：10 MHz（20 MHz 可读但边界不稳，见 notes/dither/jpg2bin-bench.md），
  * format_if_mount_failed 恒为 false —— 固件绝不格式化用户的卡。
  */
 

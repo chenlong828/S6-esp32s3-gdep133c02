@@ -31,7 +31,11 @@ firmware/jpg2bin_bench/ 设备端 JPG→EPD6BIN 性能测试（SD + TJpgDec + 6 
 firmware/epd_server/ 局域网刷屏固件（UDP 发现 + HTTP 传图 + SD 归档 + 面板刷新）
 .env.example     WiFi 凭据模板（复制为 .env 填写；.env 不入库）
 vendor/         厂家原始示例源码（13.3" 参考设计 / 7.09" 双环境版）
-notes/          调研与分析笔记（产品参数、代码分析、出图链路、macOS 环境、板子体检）
+notes/          实验与分析笔记，按主题分四个目录，索引见 notes/README.md
+  notes/platform/     板子、环境、固件（移植/备份/SD/WiFi/上位机）
+  notes/waveform/     波形表与 LUT（格式、上板验证、参考逆向、搜索矩阵）
+  notes/native-color/ 原生多色（可调维度 v1/v2、阶梯曲线、色卡合成）
+  notes/dither/       出图与抖动（出图链路、JPG→EPD6BIN 性能、6 色 vs 64 色）
 tools/          构建/烧录/备份脚本 + mock_epd_server.py（无硬件联调）
 tools/verify_swift_dither.py  Swift 与 Python 出图逐字节对比
 ```
@@ -39,7 +43,7 @@ tools/verify_swift_dither.py  Swift 与 Python 出图逐字节对比
 ## 快速开始
 
 ```bash
-# 0) 首次碰板先整片备份（写进 backups/，不入库；详见 notes/backup.md）
+# 0) 首次碰板先整片备份（写进 backups/，不入库；详见 notes/platform/backup.md）
 ./tools/backup-factory.sh
 
 # 1) ESP-IDF（已装在 ~/esp/esp-idf-v5.4.4，工具在 ~/.espressif）
@@ -99,7 +103,7 @@ DEST="backups/sdcard-$(date +%Y%m%d-%H%M%S)"
 ./.venv/bin/python host/sd_bridge.py pull / "$DEST" --skip-errors --manifest "$DEST-manifest.json"
 ```
 
-写入使用临时文件 + CRC + 原子改名，目标已存在需 `--overwrite`；固件**绝不格式化**卡。细节与协议见 [`firmware/sd_bridge/README.md`](firmware/sd_bridge/README.md)，调试记录见 [`notes/sd-bridge.md`](notes/sd-bridge.md)。
+写入使用临时文件 + CRC + 原子改名，目标已存在需 `--overwrite`；固件**绝不格式化**卡。细节与协议见 [`firmware/sd_bridge/README.md`](firmware/sd_bridge/README.md)，调试记录见 [`notes/platform/sd-bridge.md`](notes/platform/sd-bridge.md)。
 
 ## WiFi 连通性测试
 
@@ -126,17 +130,17 @@ I (5002) wifi-check: ping 结果：4/4 回包，min/avg/max = 8/10/14 ms —— 
 
 注意：WPA2 口令必须是 8–63 位（4 字符的口令 ESP32 无法完成握手）；密码会随代码编译进固件镜像，**不要外发 `build/` 或固件 bin**。细节见 [`firmware/wifi_check/README.md`](firmware/wifi_check/README.md)。
 
-## 关键结论（详见 notes/）
+## 关键结论（详见 [notes/README.md](notes/README.md)）
 
 - **固件只认 960 000 字节裸数据**，旋转/缩放/抖动全部在上位机完成。
 - **波形表可以用寄存器覆盖**（2026-12-03 上板验证）：先置 PSR 选择位 `DF 69`→`DF E9`，再写 `0x20` 800 B，
   刷新时长 = 表内最长块帧数 × ≈19.7 ms（100 帧实测 1.98 s，400 帧 7.88 s）；**顺序反了无效**，RST 即回滚到 OTP。
-  但 `0x20`/`0xA1` 读不回来、`0x93` 不是表，**出厂那份表拿不到**。详见 [`notes/lut-probe-2026-12-03.md`](notes/lut-probe-2026-12-03.md)。
+  但 `0x20`/`0xA1` 读不回来、`0x93` 不是表，**出厂那份表拿不到**。详见 [`notes/waveform/lut-probe-2026-12-03.md`](notes/waveform/lut-probe-2026-12-03.md)。
 - 抖动要对着**面板实测色**算误差（红 `160,32,32`、黄 `240,224,80`、蓝 `80,128,184`、绿 `96,128,80`），不是纯 RGB。
 - `images.bin` 格式：`"EPD6BIN\0" + u16 w + u16 h + u16 frames + u32 interval_ms + 帧数据`。
-- 出厂固件是厂家 SD 播放版（Arduino 构建，IDF 5.5，2025-07-22），读 `/images.bin`；已整片备份并覆盖为自编 13.3" 固件（见 `notes/backup.md`）。
+- 出厂固件是厂家 SD 播放版（Arduino 构建，IDF 5.5，2025-07-22），读 `/images.bin`；已整片备份并覆盖为自编 13.3" 固件（见 `notes/platform/backup.md`）。
 - 当前 `firmware/e6_epd` 把 `out/genshin01.bin` 内嵌进固件，开机直接刷屏、不读 SD；换图导出同格式 bin 后重新编译即可。
-- 设备端直接转 JPG：6.6 MP 原图约 **18.2 s**（解码 15.7 s + 抖动 2.5 s）；先把图缩到 1200×1600 再传只要 **4.7 s**。SD 20 MHz 可用，40 MHz 挂载失败。详见 [`notes/jpg2bin-bench.md`](notes/jpg2bin-bench.md)。
+- 设备端直接转 JPG：6.6 MP 原图约 **18.2 s**（解码 15.7 s + 抖动 2.5 s）；先把图缩到 1200×1600 再传只要 **4.7 s**。SD 20 MHz 可用，40 MHz 挂载失败。详见 [`notes/dither/jpg2bin-bench.md`](notes/dither/jpg2bin-bench.md)。
 - 6 色无灰阶，中间色靠空间抖动；可辨色约几百种，纯色块观感接近印刷，照片会显颗粒。
 - 局域网刷屏固件只收成品 EPD6BIN（18 B 头 + 960 000 B 帧），先落 SD 再刷屏；
   `GET /api/v1/status` 里的 `display.busy` / `display.current_name` 可直接判断刷完没有。
