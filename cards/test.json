@@ -1,0 +1,129 @@
+{
+ "name": "TEST",
+ "cols": 16,
+ "rows": 16,
+ "segments": [
+  {
+   "table": "redw2",
+   "pll": 2
+  },
+  {
+   "table": "greenk",
+   "pll": 2
+  }
+ ],
+ "cells": [
+  {
+   "r": 0,
+   "c": 0,
+   "prior": 3,
+   "seg": 0,
+   "code": 0
+  },
+  {
+   "r": 1,
+   "c": 0,
+   "prior": 6,
+   "seg": 1,
+   "code": 0
+  },
+  {
+   "r": 0,
+   "c": 1,
+   "prior": 3,
+   "seg": 0,
+   "code": 1
+  },
+  {
+   "r": 1,
+   "c": 1,
+   "prior": 6,
+   "seg": 1,
+   "code": 1
+  },
+  {
+   "r": 0,
+   "c": 2,
+   "prior": 3,
+   "seg": 0,
+   "code": 2
+  },
+  {
+   "r": 1,
+   "c": 2,
+   "prior": 6,
+   "seg": 1,
+   "code": 2
+  },
+  {
+   "r": 0,
+   "c": 3,
+   "prior": 3,
+   "seg": 0,
+   "code": 3
+  },
+  {
+   "r": 1,
+   "c": 3,
+   "prior": 6,
+   "seg": 1,
+   "code": 3
+  },
+  {
+   "r": 0,
+   "c": 4,
+   "prior": 3,
+   "seg": 0,
+   "code": 4
+  },
+  {
+   "r": 1,
+   "c": 4,
+   "prior": 6,
+   "seg": 1,
+   "code": 4
+  },
+  {
+   "r": 0,
+   "c": 5,
+   "prior": 3,
+   "seg": 0,
+   "code": 5
+  },
+  {
+   "r": 1,
+   "c": 5,
+   "prior": 6,
+   "seg": 1,
+   "code": 5
+  },
+  {
+   "r": 0,
+   "c": 6,
+   "prior": 3,
+   "seg": 0,
+   "code": 6
+  },
+  {
+   "r": 1,
+   "c": 6,
+   "prior": 6,
+   "seg": 1,
+   "code": 6
+  },
+  {
+   "r": 0,
+   "c": 7,
+   "prior": 3,
+   "seg": 0,
+   "code": 7
+  },
+  {
+   "r": 1,
+   "c": 7,
+   "prior": 6,
+   "seg": 1,
+   "code": 7
+  }
+ ]
+}

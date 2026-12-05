@@ -1,0 +1,3725 @@
+{
+ "note": "A1 每格的代表色与来源；approx=true 表示两遍原始配方只能用主导遍近似",
+ "cells": [
+  {
+   "cell": 0,
+   "rep": 5,
+   "lab": [
+    20.48,
+    -0.86,
+    -3.97
+   ],
+   "prior": 2,
+   "table": "weak1",
+   "code": 6,
+   "pll": 2,
+   "source": "W1",
+   "approx": false
+  },
+  {
+   "cell": 1,
+   "rep": 11,
+   "lab": [
+    24.38,
+    -2.68,
+    -0.34
+   ],
+   "prior": 2,
+   "table": "weak1",
+   "code": 5,
+   "pll": 2,
+   "source": "W1",
+   "approx": false
+  },
+  {
+   "cell": 2,
+   "rep": 13,
+   "lab": [
+    25.76,
+    5.71,
+    -0.8
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 3,
+   "rep": 23,
+   "lab": [
+    28.52,
+    0.49,
+    -0.56
+   ],
+   "prior": 2,
+   "table": "volt9",
+   "code": 6,
+   "pll": 2,
+   "source": "V9",
+   "approx": false
+  },
+  {
+   "cell": 4,
+   "rep": 35,
+   "lab": [
+    32.31,
+    -3.41,
+    -6.04
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 2,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 5,
+   "rep": 44,
+   "lab": [
+    34.28,
+    2.15,
+    -1.46
+   ],
+   "prior": 6,
+   "table": "long2",
+   "code": 7,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 6,
+   "rep": 54,
+   "lab": [
+    37.4,
+    1.0,
+    -7.14
+   ],
+   "prior": 6,
+   "table": "greenk2",
+   "code": 7,
+   "pll": 7,
+   "source": "GK2",
+   "approx": false
+  },
+  {
+   "cell": 7,
+   "rep": 70,
+   "lab": [
+    40.04,
+    1.72,
+    -0.33
+   ],
+   "prior": 2,
+   "table": "yellowKA",
+   "code": 5,
+   "pll": 7,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 8,
+   "rep": 78,
+   "lab": [
+    42.08,
+    1.03,
+    5.77
+   ],
+   "prior": 2,
+   "table": "yellowKA",
+   "code": 5,
+   "pll": 7,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 9,
+   "rep": 103,
+   "lab": [
+    48.13,
+    -6.8,
+    3.95
+   ],
+   "prior": 6,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "GM",
+   "approx": true
+  },
+  {
+   "cell": 10,
+   "rep": 122,
+   "lab": [
+    51.54,
+    0.9,
+    4.28
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 6,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 11,
+   "rep": 151,
+   "lab": [
+    58.37,
+    0.5,
+    5.17
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 12,
+   "rep": 154,
+   "lab": [
+    59.07,
+    -4.06,
+    1.4
+   ],
+   "prior": 5,
+   "table": "mono1",
+   "code": 2,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 13,
+   "rep": 173,
+   "lab": [
+    65.05,
+    3.96,
+    -5.29
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 7,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 14,
+   "rep": 174,
+   "lab": [
+    65.16,
+    -5.22,
+    4.94
+   ],
+   "prior": 1,
+   "table": "tuned1",
+   "code": 2,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 15,
+   "rep": 194,
+   "lab": [
+    69.18,
+    2.16,
+    -1.41
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 2,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 16,
+   "rep": 195,
+   "lab": [
+    69.49,
+    -3.61,
+    -1.06
+   ],
+   "prior": 5,
+   "table": "tuned1",
+   "code": 1,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 17,
+   "rep": 201,
+   "lab": [
+    70.73,
+    -0.92,
+    7.81
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 3,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 18,
+   "rep": 204,
+   "lab": [
+    72.07,
+    3.05,
+    -7.36
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 7,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 19,
+   "rep": 205,
+   "lab": [
+    72.73,
+    7.08,
+    -2.92
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 5,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 20,
+   "rep": 208,
+   "lab": [
+    73.12,
+    2.33,
+    3.72
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 2,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 21,
+   "rep": 212,
+   "lab": [
+    73.58,
+    -5.65,
+    2.66
+   ],
+   "prior": 1,
+   "table": "tuned1",
+   "code": 1,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 22,
+   "rep": 221,
+   "lab": [
+    76.38,
+    1.39,
+    -1.64
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 3,
+   "pll": 2,
+   "source": "B16",
+   "approx": true
+  },
+  {
+   "cell": 23,
+   "rep": 228,
+   "lab": [
+    78.63,
+    -3.07,
+    6.91
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 2,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 24,
+   "rep": 230,
+   "lab": [
+    79.71,
+    5.25,
+    5.86
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 3,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 25,
+   "rep": 232,
+   "lab": [
+    80.09,
+    -3.63,
+    -4.02
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 1,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 26,
+   "rep": 240,
+   "lab": [
+    84.33,
+    -1.55,
+    2.27
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 0,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 27,
+   "rep": 243,
+   "lab": [
+    85.88,
+    0.41,
+    -3.16
+   ],
+   "prior": 1,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 28,
+   "rep": 244,
+   "lab": [
+    87.5,
+    -5.28,
+    3.67
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 1,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 29,
+   "rep": 245,
+   "lab": [
+    87.53,
+    1.65,
+    5.71
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 1,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 30,
+   "rep": 9,
+   "lab": [
+    22.85,
+    16.21,
+    4.0
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 4,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 31,
+   "rep": 28,
+   "lab": [
+    30.09,
+    29.43,
+    5.91
+   ],
+   "prior": 0,
+   "table": "long2",
+   "code": 3,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 32,
+   "rep": 59,
+   "lab": [
+    37.64,
+    18.16,
+    1.48
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 5,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 33,
+   "rep": 181,
+   "lab": [
+    66.73,
+    9.12,
+    1.14
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 4,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 34,
+   "rep": 12,
+   "lab": [
+    24.72,
+    27.82,
+    12.09
+   ],
+   "prior": 3,
+   "table": "tuned1",
+   "code": 6,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 35,
+   "rep": 25,
+   "lab": [
+    28.91,
+    46.16,
+    22.27
+   ],
+   "prior": 3,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 36,
+   "rep": 41,
+   "lab": [
+    33.98,
+    23.14,
+    9.33
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 5,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 37,
+   "rep": 45,
+   "lab": [
+    34.58,
+    40.19,
+    18.47
+   ],
+   "prior": 3,
+   "table": "mono1",
+   "code": 0,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 38,
+   "rep": 62,
+   "lab": [
+    38.68,
+    49.03,
+    25.23
+   ],
+   "prior": 3,
+   "table": "long1",
+   "code": 0,
+   "pll": 2,
+   "source": "L1",
+   "approx": false
+  },
+  {
+   "cell": 39,
+   "rep": 64,
+   "lab": [
+    38.87,
+    31.53,
+    9.95
+   ],
+   "prior": 3,
+   "table": "long2",
+   "code": 4,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 40,
+   "rep": 72,
+   "lab": [
+    40.32,
+    29.58,
+    16.87
+   ],
+   "prior": 0,
+   "table": "tuned1",
+   "code": 1,
+   "pll": 2,
+   "source": "T3",
+   "approx": true
+  },
+  {
+   "cell": 41,
+   "rep": 80,
+   "lab": [
+    42.66,
+    22.21,
+    8.96
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 6,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 42,
+   "rep": 83,
+   "lab": [
+    43.31,
+    46.43,
+    18.74
+   ],
+   "prior": 3,
+   "table": "wide1",
+   "code": 4,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 43,
+   "rep": 101,
+   "lab": [
+    47.5,
+    46.3,
+    24.92
+   ],
+   "prior": 3,
+   "table": "custom_rl",
+   "code": 6,
+   "pll": 2,
+   "source": "RL",
+   "approx": false
+  },
+  {
+   "cell": 44,
+   "rep": 112,
+   "lab": [
+    49.52,
+    23.41,
+    9.03
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 6,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 45,
+   "rep": 141,
+   "lab": [
+    55.96,
+    24.41,
+    12.36
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 7,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 46,
+   "rep": 171,
+   "lab": [
+    64.67,
+    27.39,
+    7.4
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 7,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 47,
+   "rep": 210,
+   "lab": [
+    73.52,
+    8.8,
+    4.48
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 6,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 48,
+   "rep": 39,
+   "lab": [
+    33.16,
+    46.56,
+    30.28
+   ],
+   "prior": 3,
+   "table": "blackWA",
+   "code": 3,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 49,
+   "rep": 43,
+   "lab": [
+    34.12,
+    8.24,
+    4.79
+   ],
+   "prior": 2,
+   "table": "long2",
+   "code": 3,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 50,
+   "rep": 58,
+   "lab": [
+    37.63,
+    48.18,
+    39.67
+   ],
+   "prior": 3,
+   "table": "blackWA",
+   "code": 5,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 51,
+   "rep": 66,
+   "lab": [
+    39.34,
+    14.87,
+    9.93
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 2,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 52,
+   "rep": 79,
+   "lab": [
+    42.37,
+    47.59,
+    31.94
+   ],
+   "prior": 2,
+   "table": "wide1",
+   "code": 4,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 53,
+   "rep": 92,
+   "lab": [
+    44.92,
+    15.57,
+    10.58
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 2,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 54,
+   "rep": 100,
+   "lab": [
+    47.35,
+    47.72,
+    35.46
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 4,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 55,
+   "rep": 104,
+   "lab": [
+    48.14,
+    27.83,
+    24.67
+   ],
+   "prior": 0,
+   "table": "mono1",
+   "code": 2,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 56,
+   "rep": 111,
+   "lab": [
+    49.19,
+    46.48,
+    46.21
+   ],
+   "prior": 3,
+   "table": "redw2",
+   "code": 3,
+   "pll": 2,
+   "source": "RW2",
+   "approx": false
+  },
+  {
+   "cell": 57,
+   "rep": 124,
+   "lab": [
+    52.2,
+    48.42,
+    38.84
+   ],
+   "prior": 3,
+   "table": "custom_rl",
+   "code": 7,
+   "pll": 2,
+   "source": "RL",
+   "approx": false
+  },
+  {
+   "cell": 58,
+   "rep": 129,
+   "lab": [
+    53.35,
+    25.12,
+    19.69
+   ],
+   "prior": 5,
+   "table": "wide1",
+   "code": 0,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 59,
+   "rep": 143,
+   "lab": [
+    56.58,
+    37.37,
+    35.94
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 5,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 60,
+   "rep": 144,
+   "lab": [
+    56.7,
+    43.41,
+    29.29
+   ],
+   "prior": 3,
+   "table": "custom_rl",
+   "code": 7,
+   "pll": 2,
+   "source": "RL",
+   "approx": false
+  },
+  {
+   "cell": 61,
+   "rep": 163,
+   "lab": [
+    62.31,
+    38.31,
+    37.36
+   ],
+   "prior": 3,
+   "table": "redw2",
+   "code": 5,
+   "pll": 2,
+   "source": "RW2",
+   "approx": false
+  },
+  {
+   "cell": 62,
+   "rep": 166,
+   "lab": [
+    62.79,
+    23.41,
+    15.42
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 7,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 63,
+   "rep": 185,
+   "lab": [
+    67.29,
+    18.69,
+    18.37
+   ],
+   "prior": 0,
+   "table": "volt9",
+   "code": 5,
+   "pll": 2,
+   "source": "V9B",
+   "approx": false
+  },
+  {
+   "cell": 64,
+   "rep": 37,
+   "lab": [
+    32.82,
+    11.8,
+    14.41
+   ],
+   "prior": 2,
+   "table": "tuned1",
+   "code": 4,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 65,
+   "rep": 67,
+   "lab": [
+    39.41,
+    5.64,
+    6.25
+   ],
+   "prior": 2,
+   "table": "yellowKB",
+   "code": 4,
+   "pll": 6,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 66,
+   "rep": 87,
+   "lab": [
+    43.87,
+    45.04,
+    49.21
+   ],
+   "prior": 3,
+   "table": "blackWA",
+   "code": 7,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 67,
+   "rep": 106,
+   "lab": [
+    48.33,
+    8.13,
+    13.79
+   ],
+   "prior": 6,
+   "table": "wide1",
+   "code": 7,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 68,
+   "rep": 114,
+   "lab": [
+    50.15,
+    17.77,
+    20.32
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 3,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 69,
+   "rep": 128,
+   "lab": [
+    53.31,
+    32.24,
+    55.12
+   ],
+   "prior": 3,
+   "table": "mono1",
+   "code": 5,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 70,
+   "rep": 130,
+   "lab": [
+    53.59,
+    40.3,
+    50.03
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 5,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 71,
+   "rep": 136,
+   "lab": [
+    54.8,
+    24.75,
+    38.6
+   ],
+   "prior": 0,
+   "table": "mono1",
+   "code": 3,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 72,
+   "rep": 139,
+   "lab": [
+    55.69,
+    17.62,
+    22.2
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 4,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 73,
+   "rep": 156,
+   "lab": [
+    60.17,
+    20.52,
+    34.8
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 5,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 74,
+   "rep": 161,
+   "lab": [
+    62.0,
+    32.68,
+    43.31
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 5,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 75,
+   "rep": 165,
+   "lab": [
+    62.64,
+    22.86,
+    26.29
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 5,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 76,
+   "rep": 179,
+   "lab": [
+    66.33,
+    25.66,
+    42.93
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 6,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 77,
+   "rep": 182,
+   "lab": [
+    66.74,
+    18.16,
+    28.97
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 5,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 78,
+   "rep": 188,
+   "lab": [
+    67.95,
+    31.53,
+    37.72
+   ],
+   "prior": 3,
+   "table": "redw2",
+   "code": 6,
+   "pll": 2,
+   "source": "RW2",
+   "approx": false
+  },
+  {
+   "cell": 79,
+   "rep": 207,
+   "lab": [
+    72.78,
+    23.99,
+    39.23
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 7,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 80,
+   "rep": 73,
+   "lab": [
+    40.44,
+    4.03,
+    13.83
+   ],
+   "prior": 2,
+   "table": "yellowKB",
+   "code": 3,
+   "pll": 6,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 81,
+   "rep": 81,
+   "lab": [
+    43.02,
+    13.6,
+    24.31
+   ],
+   "prior": 2,
+   "table": "tuned1",
+   "code": 1,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 82,
+   "rep": 159,
+   "lab": [
+    60.82,
+    28.76,
+    55.08
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 6,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 83,
+   "rep": 170,
+   "lab": [
+    64.48,
+    21.67,
+    56.78
+   ],
+   "prior": 0,
+   "table": "wide1",
+   "code": 4,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 84,
+   "rep": 177,
+   "lab": [
+    65.37,
+    11.18,
+    34.54
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 6,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 85,
+   "rep": 202,
+   "lab": [
+    70.84,
+    16.75,
+    46.48
+   ],
+   "prior": 3,
+   "table": "redw1",
+   "code": 7,
+   "pll": 2,
+   "source": "RW",
+   "approx": false
+  },
+  {
+   "cell": 86,
+   "rep": 203,
+   "lab": [
+    70.89,
+    13.61,
+    31.19
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 6,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 87,
+   "rep": 214,
+   "lab": [
+    74.12,
+    4.71,
+    11.99
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 3,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 88,
+   "rep": 236,
+   "lab": [
+    81.12,
+    3.49,
+    12.98
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 7,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 89,
+   "rep": 46,
+   "lab": [
+    34.65,
+    0.2,
+    8.34
+   ],
+   "prior": 2,
+   "table": "volt9",
+   "code": 1,
+   "pll": 2,
+   "source": "V9B",
+   "approx": false
+  },
+  {
+   "cell": 90,
+   "rep": 93,
+   "lab": [
+    44.94,
+    5.66,
+    23.43
+   ],
+   "prior": 2,
+   "table": "tuned1",
+   "code": 5,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 91,
+   "rep": 121,
+   "lab": [
+    50.9,
+    0.83,
+    32.43
+   ],
+   "prior": 2,
+   "table": "yellowKB",
+   "code": 2,
+   "pll": 6,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 92,
+   "rep": 134,
+   "lab": [
+    54.54,
+    4.79,
+    42.21
+   ],
+   "prior": 2,
+   "table": "tuned1",
+   "code": 3,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 93,
+   "rep": 158,
+   "lab": [
+    60.81,
+    2.0,
+    53.26
+   ],
+   "prior": 2,
+   "table": "mono1",
+   "code": 2,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 94,
+   "rep": 176,
+   "lab": [
+    65.33,
+    0.93,
+    42.37
+   ],
+   "prior": 2,
+   "table": "volt9",
+   "code": 5,
+   "pll": 2,
+   "source": "V9B",
+   "approx": false
+  },
+  {
+   "cell": 95,
+   "rep": 180,
+   "lab": [
+    66.72,
+    0.74,
+    15.42
+   ],
+   "prior": 6,
+   "table": "mat_p3",
+   "code": 2,
+   "pll": 2,
+   "source": "GM",
+   "approx": true
+  },
+  {
+   "cell": 96,
+   "rep": 184,
+   "lab": [
+    66.84,
+    6.62,
+    54.19
+   ],
+   "prior": 3,
+   "table": "long1",
+   "code": 5,
+   "pll": 2,
+   "source": "L1",
+   "approx": false
+  },
+  {
+   "cell": 97,
+   "rep": 190,
+   "lab": [
+    68.08,
+    15.58,
+    64.76
+   ],
+   "prior": 3,
+   "table": "long2",
+   "code": 2,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 98,
+   "rep": 199,
+   "lab": [
+    70.34,
+    2.84,
+    28.29
+   ],
+   "prior": 2,
+   "table": "long2",
+   "code": 6,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 99,
+   "rep": 209,
+   "lab": [
+    73.22,
+    6.84,
+    64.7
+   ],
+   "prior": 0,
+   "table": "tuned1",
+   "code": 3,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 100,
+   "rep": 211,
+   "lab": [
+    73.57,
+    6.41,
+    41.99
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 7,
+   "pll": 6,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 101,
+   "rep": 219,
+   "lab": [
+    75.93,
+    0.65,
+    54.36
+   ],
+   "prior": 0,
+   "table": "volt9",
+   "code": 2,
+   "pll": 2,
+   "source": "V9",
+   "approx": false
+  },
+  {
+   "cell": 102,
+   "rep": 220,
+   "lab": [
+    76.35,
+    5.31,
+    25.49
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 6,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 103,
+   "rep": 222,
+   "lab": [
+    77.08,
+    0.22,
+    12.61
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 3,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 104,
+   "rep": 238,
+   "lab": [
+    81.69,
+    0.46,
+    21.78
+   ],
+   "prior": 5,
+   "table": "long1",
+   "code": 5,
+   "pll": 2,
+   "source": "L1",
+   "approx": false
+  },
+  {
+   "cell": 105,
+   "rep": 86,
+   "lab": [
+    43.56,
+    -2.28,
+    12.49
+   ],
+   "prior": 2,
+   "table": "yellowKA",
+   "code": 4,
+   "pll": 7,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 106,
+   "rep": 99,
+   "lab": [
+    46.84,
+    -2.6,
+    20.22
+   ],
+   "prior": 2,
+   "table": "yellowKA",
+   "code": 4,
+   "pll": 7,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 107,
+   "rep": 131,
+   "lab": [
+    53.66,
+    -4.0,
+    20.42
+   ],
+   "prior": 5,
+   "table": "wide1",
+   "code": 7,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 108,
+   "rep": 132,
+   "lab": [
+    53.98,
+    -5.43,
+    43.37
+   ],
+   "prior": 6,
+   "table": "mono1",
+   "code": 6,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 109,
+   "rep": 169,
+   "lab": [
+    64.14,
+    -5.03,
+    52.75
+   ],
+   "prior": 2,
+   "table": "mono1",
+   "code": 6,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 110,
+   "rep": 172,
+   "lab": [
+    64.8,
+    -3.56,
+    24.93
+   ],
+   "prior": 5,
+   "table": "mono1",
+   "code": 4,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 111,
+   "rep": 189,
+   "lab": [
+    67.98,
+    -11.86,
+    54.29
+   ],
+   "prior": 2,
+   "table": "blackWA",
+   "code": 6,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 112,
+   "rep": 191,
+   "lab": [
+    68.16,
+    -0.91,
+    64.0
+   ],
+   "prior": 2,
+   "table": "mono1",
+   "code": 1,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 113,
+   "rep": 197,
+   "lab": [
+    69.83,
+    -5.41,
+    35.78
+   ],
+   "prior": 6,
+   "table": "long2",
+   "code": 6,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 114,
+   "rep": 206,
+   "lab": [
+    72.73,
+    -6.77,
+    67.18
+   ],
+   "prior": 2,
+   "table": "blackWA",
+   "code": 3,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 115,
+   "rep": 213,
+   "lab": [
+    74.09,
+    -3.21,
+    18.15
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 5,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 116,
+   "rep": 216,
+   "lab": [
+    74.89,
+    -12.96,
+    51.71
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 7,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 117,
+   "rep": 225,
+   "lab": [
+    78.03,
+    -0.78,
+    34.63
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 5,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 118,
+   "rep": 231,
+   "lab": [
+    79.8,
+    -8.49,
+    74.15
+   ],
+   "prior": 2,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 119,
+   "rep": 235,
+   "lab": [
+    80.57,
+    -5.63,
+    46.32
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 7,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 120,
+   "rep": 237,
+   "lab": [
+    81.43,
+    -13.0,
+    59.6
+   ],
+   "prior": 1,
+   "table": "tuned1",
+   "code": 4,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 121,
+   "rep": 241,
+   "lab": [
+    84.35,
+    -1.07,
+    12.93
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 7,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 122,
+   "rep": 242,
+   "lab": [
+    85.63,
+    -4.5,
+    23.61
+   ],
+   "prior": 5,
+   "table": "weak2",
+   "code": 2,
+   "pll": 2,
+   "source": "W2",
+   "approx": false
+  },
+  {
+   "cell": 123,
+   "rep": 246,
+   "lab": [
+    87.68,
+    -8.38,
+    79.06
+   ],
+   "prior": 2,
+   "table": "mono1",
+   "code": 0,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 124,
+   "rep": 247,
+   "lab": [
+    90.58,
+    -2.14,
+    8.65
+   ],
+   "prior": 1,
+   "table": "mono1",
+   "code": 0,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 125,
+   "rep": 85,
+   "lab": [
+    43.36,
+    -6.64,
+    22.82
+   ],
+   "prior": 2,
+   "table": "yellowKA",
+   "code": 4,
+   "pll": 7,
+   "source": "Y16",
+   "approx": false
+  },
+  {
+   "cell": 126,
+   "rep": 95,
+   "lab": [
+    45.44,
+    -13.59,
+    29.12
+   ],
+   "prior": 6,
+   "table": "mono1",
+   "code": 4,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 127,
+   "rep": 113,
+   "lab": [
+    49.67,
+    -5.9,
+    14.18
+   ],
+   "prior": 0,
+   "table": "blackSB",
+   "code": 6,
+   "pll": 6,
+   "source": "K16",
+   "approx": true
+  },
+  {
+   "cell": 128,
+   "rep": 119,
+   "lab": [
+    50.73,
+    -11.66,
+    39.2
+   ],
+   "prior": 6,
+   "table": "mono1",
+   "code": 5,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 129,
+   "rep": 125,
+   "lab": [
+    52.22,
+    -11.26,
+    26.83
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 1,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 130,
+   "rep": 149,
+   "lab": [
+    58.12,
+    -4.38,
+    8.77
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 131,
+   "rep": 150,
+   "lab": [
+    58.35,
+    -12.66,
+    34.02
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 3,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 132,
+   "rep": 167,
+   "lab": [
+    62.81,
+    -13.8,
+    27.83
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 4,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 133,
+   "rep": 168,
+   "lab": [
+    63.35,
+    -14.17,
+    40.93
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 5,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 134,
+   "rep": 187,
+   "lab": [
+    67.82,
+    -6.59,
+    14.26
+   ],
+   "prior": 5,
+   "table": "mono1",
+   "code": 3,
+   "pll": 2,
+   "source": "M1",
+   "approx": false
+  },
+  {
+   "cell": 135,
+   "rep": 193,
+   "lab": [
+    69.1,
+    -12.86,
+    28.13
+   ],
+   "prior": 6,
+   "table": "weak1",
+   "code": 1,
+   "pll": 2,
+   "source": "W1",
+   "approx": false
+  },
+  {
+   "cell": 136,
+   "rep": 198,
+   "lab": [
+    70.01,
+    -16.73,
+    41.25
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 7,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 137,
+   "rep": 218,
+   "lab": [
+    75.3,
+    -9.66,
+    32.99
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 6,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 138,
+   "rep": 233,
+   "lab": [
+    80.17,
+    -7.54,
+    17.25
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 3,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 139,
+   "rep": 239,
+   "lab": [
+    82.37,
+    -10.51,
+    31.07
+   ],
+   "prior": 1,
+   "table": "volt9",
+   "code": 1,
+   "pll": 2,
+   "source": "V9",
+   "approx": false
+  },
+  {
+   "cell": 140,
+   "rep": 110,
+   "lab": [
+    49.15,
+    -13.08,
+    15.33
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 0,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 141,
+   "rep": 116,
+   "lab": [
+    50.5,
+    -19.01,
+    24.52
+   ],
+   "prior": 6,
+   "table": "blackWA",
+   "code": 7,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 142,
+   "rep": 137,
+   "lab": [
+    54.86,
+    -14.84,
+    19.67
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 0,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 143,
+   "rep": 140,
+   "lab": [
+    55.78,
+    -19.25,
+    32.02
+   ],
+   "prior": 6,
+   "table": "redw2",
+   "code": 2,
+   "pll": 2,
+   "source": "GW",
+   "approx": false
+  },
+  {
+   "cell": 144,
+   "rep": 217,
+   "lab": [
+    75.08,
+    -12.93,
+    22.22
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 3,
+   "pll": 2,
+   "source": "AB",
+   "approx": true
+  },
+  {
+   "cell": 145,
+   "rep": 65,
+   "lab": [
+    39.31,
+    -16.48,
+    11.33
+   ],
+   "prior": 6,
+   "table": "blackWA",
+   "code": 3,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 146,
+   "rep": 82,
+   "lab": [
+    43.25,
+    -19.03,
+    18.9
+   ],
+   "prior": 6,
+   "table": "blackWA",
+   "code": 6,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 147,
+   "rep": 97,
+   "lab": [
+    45.8,
+    -15.98,
+    11.02
+   ],
+   "prior": 6,
+   "table": "greenk2",
+   "code": 1,
+   "pll": 7,
+   "source": "GK2",
+   "approx": false
+  },
+  {
+   "cell": 148,
+   "rep": 153,
+   "lab": [
+    58.65,
+    -8.51,
+    5.89
+   ],
+   "prior": 1,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "WM",
+   "approx": true
+  },
+  {
+   "cell": 149,
+   "rep": 196,
+   "lab": [
+    69.63,
+    -11.69,
+    6.08
+   ],
+   "prior": 1,
+   "table": "tuned1",
+   "code": 2,
+   "pll": 2,
+   "source": "T3",
+   "approx": true
+  },
+  {
+   "cell": 150,
+   "rep": 48,
+   "lab": [
+    36.01,
+    -12.05,
+    1.38
+   ],
+   "prior": 6,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 151,
+   "rep": 74,
+   "lab": [
+    40.96,
+    -16.99,
+    2.26
+   ],
+   "prior": 6,
+   "table": "greenk2",
+   "code": 3,
+   "pll": 7,
+   "source": "GK2",
+   "approx": false
+  },
+  {
+   "cell": 152,
+   "rep": 90,
+   "lab": [
+    44.77,
+    -11.35,
+    1.34
+   ],
+   "prior": 6,
+   "table": "greenk2",
+   "code": 3,
+   "pll": 7,
+   "source": "GK2",
+   "approx": false
+  },
+  {
+   "cell": 153,
+   "rep": 69,
+   "lab": [
+    40.04,
+    -7.95,
+    -1.32
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 1,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 154,
+   "rep": 30,
+   "lab": [
+    30.43,
+    -9.39,
+    -3.81
+   ],
+   "prior": 6,
+   "table": "tuned1",
+   "code": 5,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 155,
+   "rep": 50,
+   "lab": [
+    36.29,
+    -14.71,
+    -5.29
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 1,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 156,
+   "rep": 49,
+   "lab": [
+    36.24,
+    -7.5,
+    -6.42
+   ],
+   "prior": 6,
+   "table": "greenk2",
+   "code": 5,
+   "pll": 7,
+   "source": "GK2",
+   "approx": false
+  },
+  {
+   "cell": 157,
+   "rep": 91,
+   "lab": [
+    44.86,
+    -8.22,
+    -5.28
+   ],
+   "prior": 6,
+   "table": "greenk2",
+   "code": 5,
+   "pll": 7,
+   "source": "GK2",
+   "approx": false
+  },
+  {
+   "cell": 158,
+   "rep": 15,
+   "lab": [
+    26.2,
+    -3.55,
+    -10.38
+   ],
+   "prior": 0,
+   "table": "weak1",
+   "code": 6,
+   "pll": 2,
+   "source": "W1",
+   "approx": false
+  },
+  {
+   "cell": 159,
+   "rep": 68,
+   "lab": [
+    39.5,
+    -4.1,
+    -10.38
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 2,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 160,
+   "rep": 135,
+   "lab": [
+    54.73,
+    -7.07,
+    -14.11
+   ],
+   "prior": 5,
+   "table": "weak1",
+   "code": 7,
+   "pll": 2,
+   "source": "W1",
+   "approx": true
+  },
+  {
+   "cell": 161,
+   "rep": 6,
+   "lab": [
+    21.92,
+    -0.84,
+    -18.0
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 4,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 162,
+   "rep": 27,
+   "lab": [
+    29.82,
+    -2.82,
+    -18.58
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 3,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 163,
+   "rep": 76,
+   "lab": [
+    41.22,
+    -2.63,
+    -19.59
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 164,
+   "rep": 120,
+   "lab": [
+    50.88,
+    -3.08,
+    -15.02
+   ],
+   "prior": 5,
+   "table": "tuned1",
+   "code": 1,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 165,
+   "rep": 145,
+   "lab": [
+    56.95,
+    -1.04,
+    -13.25
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 166,
+   "rep": 147,
+   "lab": [
+    57.57,
+    -1.92,
+    -25.1
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 5,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 167,
+   "rep": 162,
+   "lab": [
+    62.25,
+    -2.08,
+    -33.42
+   ],
+   "prior": 1,
+   "table": "tuned1",
+   "code": 5,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 168,
+   "rep": 183,
+   "lab": [
+    66.78,
+    -0.9,
+    -24.43
+   ],
+   "prior": 1,
+   "table": "whiteKA",
+   "code": 3,
+   "pll": 7,
+   "source": "W16",
+   "approx": false
+  },
+  {
+   "cell": 169,
+   "rep": 200,
+   "lab": [
+    70.43,
+    -2.52,
+    -14.64
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 4,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 170,
+   "rep": 215,
+   "lab": [
+    74.42,
+    -1.92,
+    -22.8
+   ],
+   "prior": 1,
+   "table": "whiteKA",
+   "code": 2,
+   "pll": 7,
+   "source": "W16",
+   "approx": false
+  },
+  {
+   "cell": 171,
+   "rep": 234,
+   "lab": [
+    80.2,
+    -1.65,
+    -10.6
+   ],
+   "prior": 1,
+   "table": "whiteKB",
+   "code": 1,
+   "pll": 6,
+   "source": "W16",
+   "approx": false
+  },
+  {
+   "cell": 172,
+   "rep": 8,
+   "lab": [
+    22.39,
+    18.01,
+    -68.85
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 4,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 173,
+   "rep": 14,
+   "lab": [
+    26.03,
+    3.74,
+    -17.9
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 5,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 174,
+   "rep": 17,
+   "lab": [
+    26.48,
+    2.06,
+    -8.13
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 7,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 175,
+   "rep": 18,
+   "lab": [
+    26.82,
+    11.05,
+    -69.52
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 4,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 176,
+   "rep": 26,
+   "lab": [
+    29.0,
+    15.45,
+    -61.73
+   ],
+   "prior": 1,
+   "table": "whiteKA2",
+   "code": 7,
+   "pll": 7,
+   "source": "W16B",
+   "approx": false
+  },
+  {
+   "cell": 177,
+   "rep": 32,
+   "lab": [
+    31.56,
+    0.75,
+    -14.1
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 5,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 178,
+   "rep": 42,
+   "lab": [
+    34.08,
+    4.36,
+    -29.35
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 5,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 179,
+   "rep": 56,
+   "lab": [
+    37.47,
+    1.19,
+    -16.49
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 6,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 180,
+   "rep": 61,
+   "lab": [
+    38.19,
+    5.08,
+    -44.32
+   ],
+   "prior": 5,
+   "table": "bluew2",
+   "code": 0,
+   "pll": 7,
+   "source": "BW3",
+   "approx": false
+  },
+  {
+   "cell": 181,
+   "rep": 71,
+   "lab": [
+    40.17,
+    6.91,
+    -31.16
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 4,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 182,
+   "rep": 89,
+   "lab": [
+    44.5,
+    3.22,
+    -42.44
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 0,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 183,
+   "rep": 94,
+   "lab": [
+    45.09,
+    1.63,
+    -9.78
+   ],
+   "prior": 3,
+   "table": "wide1",
+   "code": 6,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 184,
+   "rep": 98,
+   "lab": [
+    45.97,
+    5.92,
+    -31.86
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 4,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 185,
+   "rep": 107,
+   "lab": [
+    48.68,
+    0.98,
+    -15.5
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 186,
+   "rep": 108,
+   "lab": [
+    48.76,
+    1.24,
+    -47.17
+   ],
+   "prior": 1,
+   "table": "whiteKA2",
+   "code": 2,
+   "pll": 7,
+   "source": "W16B",
+   "approx": false
+  },
+  {
+   "cell": 187,
+   "rep": 117,
+   "lab": [
+    50.63,
+    1.34,
+    -25.07
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 6,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 188,
+   "rep": 127,
+   "lab": [
+    52.55,
+    0.29,
+    -34.52
+   ],
+   "prior": 1,
+   "table": "weakab",
+   "code": 5,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 189,
+   "rep": 138,
+   "lab": [
+    55.2,
+    4.03,
+    -22.58
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 1,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 190,
+   "rep": 148,
+   "lab": [
+    57.86,
+    1.52,
+    -8.24
+   ],
+   "prior": 5,
+   "table": "weak1",
+   "code": 7,
+   "pll": 2,
+   "source": "W1",
+   "approx": false
+  },
+  {
+   "cell": 191,
+   "rep": 155,
+   "lab": [
+    60.13,
+    4.19,
+    -26.93
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 1,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 192,
+   "rep": 160,
+   "lab": [
+    61.48,
+    2.63,
+    -14.72
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 1,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 193,
+   "rep": 227,
+   "lab": [
+    78.13,
+    1.9,
+    -18.3
+   ],
+   "prior": 1,
+   "table": "whiteKB",
+   "code": 1,
+   "pll": 6,
+   "source": "W16",
+   "approx": false
+  },
+  {
+   "cell": 194,
+   "rep": 1,
+   "lab": [
+    16.71,
+    7.45,
+    -18.16
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 195,
+   "rep": 4,
+   "lab": [
+    19.76,
+    11.44,
+    -30.68
+   ],
+   "prior": 1,
+   "table": "tuned1",
+   "code": 7,
+   "pll": 2,
+   "source": "T1",
+   "approx": false
+  },
+  {
+   "cell": 196,
+   "rep": 10,
+   "lab": [
+    23.43,
+    7.04,
+    -12.94
+   ],
+   "prior": 0,
+   "table": "long1",
+   "code": 7,
+   "pll": 2,
+   "source": "L1",
+   "approx": false
+  },
+  {
+   "cell": 197,
+   "rep": 21,
+   "lab": [
+    27.59,
+    11.39,
+    -25.91
+   ],
+   "prior": 0,
+   "table": "long2",
+   "code": 1,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 198,
+   "rep": 22,
+   "lab": [
+    28.27,
+    10.8,
+    -35.87
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 0,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 199,
+   "rep": 29,
+   "lab": [
+    30.09,
+    28.26,
+    -55.95
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 200,
+   "rep": 34,
+   "lab": [
+    32.12,
+    15.42,
+    -50.3
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 0,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 201,
+   "rep": 36,
+   "lab": [
+    32.36,
+    6.21,
+    -14.06
+   ],
+   "prior": 5,
+   "table": "long2",
+   "code": 3,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 202,
+   "rep": 47,
+   "lab": [
+    35.5,
+    6.11,
+    -21.04
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 7,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 203,
+   "rep": 53,
+   "lab": [
+    37.35,
+    14.72,
+    -34.03
+   ],
+   "prior": 5,
+   "table": "bluew2",
+   "code": 2,
+   "pll": 7,
+   "source": "BW2",
+   "approx": false
+  },
+  {
+   "cell": 204,
+   "rep": 60,
+   "lab": [
+    37.67,
+    20.2,
+    -49.76
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 0,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 205,
+   "rep": 77,
+   "lab": [
+    42.07,
+    13.36,
+    -48.05
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 0,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 206,
+   "rep": 84,
+   "lab": [
+    43.33,
+    13.73,
+    -26.85
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 1,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 207,
+   "rep": 102,
+   "lab": [
+    47.56,
+    8.19,
+    -15.48
+   ],
+   "prior": 5,
+   "table": "tuned1",
+   "code": 6,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 208,
+   "rep": 105,
+   "lab": [
+    48.15,
+    15.25,
+    -53.63
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 0,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 209,
+   "rep": 109,
+   "lab": [
+    48.83,
+    11.57,
+    -30.28
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 1,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 210,
+   "rep": 115,
+   "lab": [
+    50.25,
+    3.39,
+    -9.0
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 6,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 211,
+   "rep": 123,
+   "lab": [
+    51.59,
+    8.25,
+    -21.39
+   ],
+   "prior": 5,
+   "table": "blue16",
+   "code": 6,
+   "pll": 2,
+   "source": "B16",
+   "approx": false
+  },
+  {
+   "cell": 212,
+   "rep": 142,
+   "lab": [
+    56.31,
+    9.65,
+    -18.17
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 2,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 213,
+   "rep": 186,
+   "lab": [
+    67.37,
+    4.84,
+    -12.03
+   ],
+   "prior": 5,
+   "table": "weakab",
+   "code": 1,
+   "pll": 2,
+   "source": "AB",
+   "approx": false
+  },
+  {
+   "cell": 214,
+   "rep": 0,
+   "lab": [
+    12.52,
+    11.8,
+    -14.15
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 1,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 215,
+   "rep": 3,
+   "lab": [
+    19.74,
+    15.07,
+    -15.99
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 216,
+   "rep": 24,
+   "lab": [
+    28.53,
+    12.7,
+    -18.6
+   ],
+   "prior": 5,
+   "table": "tuned1",
+   "code": 6,
+   "pll": 2,
+   "source": "T3",
+   "approx": true
+  },
+  {
+   "cell": 217,
+   "rep": 31,
+   "lab": [
+    30.74,
+    5.93,
+    -7.34
+   ],
+   "prior": 6,
+   "table": "greenk",
+   "code": 7,
+   "pll": 2,
+   "source": "GK",
+   "approx": false
+  },
+  {
+   "cell": 218,
+   "rep": 38,
+   "lab": [
+    32.87,
+    38.49,
+    -42.58
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 219,
+   "rep": 51,
+   "lab": [
+    36.94,
+    5.44,
+    -8.74
+   ],
+   "prior": 2,
+   "table": "yellow8",
+   "code": 5,
+   "pll": 2,
+   "source": "Y8",
+   "approx": false
+  },
+  {
+   "cell": 220,
+   "rep": 52,
+   "lab": [
+    36.97,
+    12.08,
+    -14.57
+   ],
+   "prior": 0,
+   "table": "weak2",
+   "code": 1,
+   "pll": 2,
+   "source": "W2",
+   "approx": false
+  },
+  {
+   "cell": 221,
+   "rep": 63,
+   "lab": [
+    38.75,
+    37.01,
+    -45.48
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 222,
+   "rep": 88,
+   "lab": [
+    44.34,
+    41.14,
+    -45.69
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 223,
+   "rep": 126,
+   "lab": [
+    52.24,
+    11.31,
+    -12.67
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 2,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 224,
+   "rep": 157,
+   "lab": [
+    60.26,
+    7.64,
+    -12.14
+   ],
+   "prior": 5,
+   "table": "bluemic",
+   "code": 1,
+   "pll": 2,
+   "source": "BMI",
+   "approx": false
+  },
+  {
+   "cell": 225,
+   "rep": 175,
+   "lab": [
+    65.33,
+    10.02,
+    -10.83
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 3,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 226,
+   "rep": 178,
+   "lab": [
+    65.56,
+    24.45,
+    -40.27
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 2,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 227,
+   "rep": 223,
+   "lab": [
+    77.23,
+    20.74,
+    -24.06
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 2,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 228,
+   "rep": 19,
+   "lab": [
+    26.86,
+    11.99,
+    -10.37
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 3,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 229,
+   "rep": 40,
+   "lab": [
+    33.41,
+    10.43,
+    -6.12
+   ],
+   "prior": 1,
+   "table": "long2",
+   "code": 3,
+   "pll": 2,
+   "source": "L2",
+   "approx": false
+  },
+  {
+   "cell": 230,
+   "rep": 57,
+   "lab": [
+    37.49,
+    48.09,
+    -41.51
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 231,
+   "rep": 75,
+   "lab": [
+    41.22,
+    10.8,
+    -7.0
+   ],
+   "prior": 5,
+   "table": "mat_p3",
+   "code": 5,
+   "pll": 2,
+   "source": "BM",
+   "approx": true
+  },
+  {
+   "cell": 232,
+   "rep": 133,
+   "lab": [
+    54.24,
+    38.73,
+    -33.68
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 2,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 233,
+   "rep": 146,
+   "lab": [
+    56.97,
+    10.65,
+    -8.53
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 3,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 234,
+   "rep": 152,
+   "lab": [
+    58.45,
+    46.18,
+    -32.86
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 3,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 235,
+   "rep": 224,
+   "lab": [
+    77.73,
+    21.83,
+    -14.92
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 3,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 236,
+   "rep": 229,
+   "lab": [
+    79.24,
+    13.78,
+    -11.45
+   ],
+   "prior": 3,
+   "table": "mat_p3",
+   "code": 1,
+   "pll": 2,
+   "source": "RM2",
+   "approx": true
+  },
+  {
+   "cell": 237,
+   "rep": 2,
+   "lab": [
+    19.41,
+    8.87,
+    -4.16
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 0,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 238,
+   "rep": 7,
+   "lab": [
+    22.0,
+    14.62,
+    -6.13
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 3,
+   "pll": 7,
+   "source": "E96",
+   "approx": false
+  },
+  {
+   "cell": 239,
+   "rep": 164,
+   "lab": [
+    62.33,
+    14.67,
+    -5.96
+   ],
+   "prior": 5,
+   "table": "ladderA",
+   "code": 7,
+   "pll": 7,
+   "source": "D16",
+   "approx": false
+  },
+  {
+   "cell": 240,
+   "rep": 192,
+   "lab": [
+    68.54,
+    13.19,
+    -4.74
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 4,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  },
+  {
+   "cell": 241,
+   "rep": 16,
+   "lab": [
+    26.22,
+    20.86,
+    -4.33
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 3,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 242,
+   "rep": 20,
+   "lab": [
+    27.36,
+    11.28,
+    -2.9
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 1,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 243,
+   "rep": 33,
+   "lab": [
+    32.04,
+    17.19,
+    -2.58
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 4,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 244,
+   "rep": 55,
+   "lab": [
+    37.45,
+    9.97,
+    -0.27
+   ],
+   "prior": 0,
+   "table": "wide1",
+   "code": 7,
+   "pll": 2,
+   "source": "PC",
+   "approx": false
+  },
+  {
+   "cell": 245,
+   "rep": 96,
+   "lab": [
+    45.74,
+    23.7,
+    -0.14
+   ],
+   "prior": 0,
+   "table": "blackWA",
+   "code": 6,
+   "pll": 7,
+   "source": "K16",
+   "approx": false
+  },
+  {
+   "cell": 246,
+   "rep": 118,
+   "lab": [
+    50.68,
+    13.0,
+    -0.84
+   ],
+   "prior": 0,
+   "table": "tuned1",
+   "code": 6,
+   "pll": 2,
+   "source": "P6",
+   "approx": true
+  },
+  {
+   "cell": 247,
+   "rep": 226,
+   "lab": [
+    78.08,
+    10.11,
+    -0.23
+   ],
+   "prior": 5,
+   "table": "bluew",
+   "code": 5,
+   "pll": 2,
+   "source": "BW",
+   "approx": false
+  }
+ ]
+}
